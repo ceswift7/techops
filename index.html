@@ -1981,6 +1981,25 @@ html{scrollbar-gutter:stable;}
   *, *::before, *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important;}
   #sakura-petals, #snowfall, .coffee-steam, .terminal-boot, .crt-scanlines{display:none!important;}
 }
+
+/* ── Who's on the floor ── */
+.tl-cov{display:grid;grid-template-columns:180px 1fr;margin:2px 0 6px;}
+.tl-cov-lbl{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--muted2);display:flex;align-items:center;padding:0 12px;border-right:1px solid var(--border);
+  position:sticky;left:0;z-index:21;background:var(--bg);box-shadow:-24px 0 0 var(--bg);}
+.tl-cov-track{position:relative;min-height:26px;cursor:copy;border-bottom:1px dashed var(--border);}
+.tl-cov-track:hover .tl-cov-empty{color:var(--text2);}
+.tl-cov-empty{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-family:var(--font-mono);font-size:11px;color:var(--muted2);pointer-events:none;white-space:nowrap;}
+.tl-cov-seg{position:absolute;height:22px;display:flex;align-items:center;gap:8px;padding:0 8px;overflow:hidden;white-space:nowrap;cursor:pointer;
+  font-family:var(--font-mono);font-size:11px;color:var(--text);text-align:left;
+  background:color-mix(in srgb, var(--c) 26%, transparent);border:1px solid var(--c);border-left:4px solid var(--c);border-radius:4px;}
+.tl-cov-seg b{font-weight:800;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;}
+.tl-cov-seg span{opacity:.8;font-size:10px;}
+.tl-cov-seg:hover{background:color-mix(in srgb, var(--c) 40%, transparent);}
+.cov-colors{display:flex;gap:10px;margin:4px 0 2px;}
+.cov-sw{width:30px;height:30px;border-radius:50%;background:var(--c);border:2px solid transparent;cursor:pointer;box-shadow:0 0 0 1px var(--border2);}
+.cov-sw[aria-checked="true"]{border-color:var(--text);box-shadow:0 0 0 2px var(--c);}
+@media (max-width: 720px){ .tl-cov{grid-template-columns:120px 1fr;} }
+@media print{ .tl-cov-empty{display:none;} .tl-cov-track{cursor:default;} }
 </style>
 </head>
 <body>
@@ -2223,6 +2242,26 @@ html{scrollbar-gutter:stable;}
   </div>
 </div>
 
+<!-- WHO'S ON THE FLOOR -->
+<div class="eqm-bg hidden" id="cov-bg" onclick="if(event.target===this)closeCovModal()">
+  <div class="eqm" role="dialog" aria-modal="true">
+    <div class="eqm-title" id="cov-title">ON THE FLOOR</div>
+    <div class="eqm-for" id="cov-date"></div>
+    <label class="eqm-wide">WHO<input id="cov-name" type="text" maxlength="40" placeholder="e.g. Christian, or CS + JW" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();saveCovModal();}"></label>
+    <div class="eqm-grid">
+      <label>FROM<select id="cov-start" onchange="covTimesChanged('s')"></select></label>
+      <label>TO<select id="cov-end" onchange="covTimesChanged('e')"></select></label>
+    </div>
+    <div class="cov-colors" id="cov-colors" role="radiogroup" aria-label="Banner color"></div>
+    <div class="eqm-err hidden" id="cov-err"></div>
+    <div class="eqm-btns">
+      <button class="eqm-cancel evm-del hidden" id="cov-del" onclick="deleteCov()">DELETE</button>
+      <button class="eqm-cancel" onclick="closeCovModal()">CANCEL</button>
+      <button class="eqm-save" onclick="saveCovModal()" id="cov-save">ADD</button>
+    </div>
+  </div>
+</div>
+
 <!-- WEEK VIEW -->
 <div id="week-wrap">
   <div class="wk-nav">
@@ -2341,6 +2380,7 @@ html{scrollbar-gutter:stable;}
     <div class="tl-grid" id="tl-grid">
       <div class="tl-hours" id="tl-hours">
       </div>
+      <div class="tl-cov" id="tl-cov"></div>
       <div id="tl-rows"></div>
       <div class="now-line"  id="now-line"></div>
       <div class="now-label" id="now-label"></div>
@@ -2423,6 +2463,7 @@ async function initFirebase() {
     if (typeof attachInvListener === 'function') attachInvListener();
     attachFlagsListener();
     attachManualListener();
+    attachCovListener();
     document.getElementById('fb-banner').classList.add('hidden');
     if (currentDateKey) attachListener();
 
@@ -5153,6 +5194,7 @@ document.addEventListener('touchstart', function(e) {
 ═══════════════════════════════ */
 function renderTimeline(events) {
   setTlWindow(events);
+  renderCoverage();
   // Separate rooms with only all-day events vs timed events
   const allRooms = [...new Set(events.map(e => e.room))].sort((a,b) => a.localeCompare(b));
   const timedRooms  = allRooms.filter(r => events.some(e => e.room === r && !e.allDay));
@@ -7552,6 +7594,144 @@ if (db) { attachEquipListener(); attachInvListener(); }
 renderEquip();
 
 
+
+/* ═══════════════════════════════
+   WHO'S ON THE FLOOR — thin colored banners above the timeline.
+   coverage/<dateKey>/<id> = { name, startH, endH, color, by, ts }
+═══════════════════════════════ */
+const COV_COLORS = [
+  ['blue', '#3b82f6'], ['green', '#22c55e'], ['amber', '#f59e0b'],
+  ['purple', '#a855f7'], ['pink', '#ec4899'], ['teal', '#14b8a6'],
+];
+let covCache = {};
+let covListenerAttached = false;
+let covEdit = null;   // { id|null, color }
+function attachCovListener() {
+  if (!db || covListenerAttached) return;
+  covListenerAttached = true;
+  db.ref('coverage').on('value', snap => { covCache = snap.val() || {}; renderCoverage(); });
+}
+function covForDay(dk) {
+  return Object.entries(covCache[dk] || {})
+    .filter(([, c]) => c && c.name && isFinite(+c.startH) && isFinite(+c.endH))
+    .map(([id, c]) => ({ id, ...c, startH: +c.startH, endH: +c.endH }))
+    .sort((a, b) => a.startH - b.startH);
+}
+const covHex = name => (COV_COLORS.find(c => c[0] === name) || COV_COLORS[0])[1];
+function renderCoverage() {
+  const row = document.getElementById('tl-cov');
+  if (!row || !currentDateKey) return;
+  const list = covForDay(currentDateKey);
+  // Overlapping shifts (two people on at once) stack into lanes.
+  const ends = [], lane = new Map();
+  list.forEach(c => {
+    let i = ends.findIndex(e => e <= c.startH + 1e-6);
+    if (i < 0) { i = ends.length; ends.push(0); }
+    ends[i] = c.endH; lane.set(c.id, i);
+  });
+  const lanes = Math.max(1, ends.length);
+  let h = `<div class="tl-cov-lbl">ON THE FLOOR</div><div class="tl-cov-track" id="tl-cov-track" style="height:${lanes * 24 + 2}px" title="Click to add who's on the floor">`;
+  if (!list.length) h += `<span class="tl-cov-empty">+ add who's covering the floor</span>`;
+  const end = TL_START + TL_HOURS;
+  list.forEach(c => {
+    const a = Math.max(c.startH, TL_START), b = Math.min(c.endH, end);
+    if (a >= b) return;
+    const range = fmtH(c.startH) + '–' + (c.endH >= 24 ? 'midnight' : fmtH(c.endH));
+    h += `<button type="button" class="tl-cov-seg" data-id="${qa(c.id)}" style="--c:${covHex(c.color)};left:${tlLeft(a)}%;width:${tlWidth(a, b)}%;top:${lane.get(c.id) * 24 + 1}px"
+      title="${qa(c.name)} on the floor ${range}${c.by ? ' · added by ' + qa(c.by) : ''} — click to edit">
+      <b>${escapeHtml(c.name)}</b><span>${range}</span></button>`;
+  });
+  h += `</div>`;
+  row.innerHTML = h;
+  const track = row.querySelector('#tl-cov-track');
+  track.onclick = e => {
+    const seg = e.target.closest('.tl-cov-seg');
+    if (seg) { openCovModal(seg.dataset.id); return; }
+    const r = track.getBoundingClientRect();
+    const hr = Math.floor(TL_START + ((e.clientX - r.left) / r.width) * TL_HOURS);
+    openCovModal(null, Math.min(Math.max(hr, 0), 23));
+  };
+}
+function buildCovSelects() {
+  const mk = (id, from, to) => {
+    let h = '';
+    for (let x = from; x <= to + 1e-9; x += 0.5) h += `<option value="${x}">${x >= 24 ? 'midnight' : fmtH(x)}</option>`;
+    document.getElementById(id).innerHTML = h;
+  };
+  mk('cov-start', 0, 23.5); mk('cov-end', 0.5, 24);
+  document.getElementById('cov-colors').innerHTML = COV_COLORS.map(([n, hex]) =>
+    `<button type="button" class="cov-sw" role="radio" data-c="${n}" style="--c:${hex}" aria-label="${n}" onclick="covPick('${n}')"></button>`).join('');
+}
+function covPick(n) {
+  if (covEdit) covEdit.color = n;
+  document.querySelectorAll('#cov-colors .cov-sw').forEach(b => b.setAttribute('aria-checked', b.dataset.c === n ? 'true' : 'false'));
+}
+function covTimesChanged(which) {
+  const s = document.getElementById('cov-start'), e = document.getElementById('cov-end');
+  if (+e.value <= +s.value) {
+    if (which === 's') e.value = String(Math.min(24, +s.value + 4));
+    else s.value = String(Math.max(0, +e.value - 0.5));
+  }
+}
+function openCovModal(id, hour) {
+  if (!currentDateKey) return;
+  buildCovSelects();
+  const c = id ? (covCache[currentDateKey] || {})[id] : null;
+  const list = covForDay(currentDateKey);
+  // New banner: next color not already used today, so neighbors look different.
+  const used = new Set(list.map(x => x.color));
+  const color = c ? (c.color || 'blue') : ((COV_COLORS.find(x => !used.has(x[0])) || COV_COLORS[0])[0]);
+  covEdit = { id: c ? id : null, color };
+  const g = x => document.getElementById(x);
+  g('cov-title').textContent = c ? 'EDIT FLOOR COVERAGE' : "WHO'S ON THE FLOOR";
+  g('cov-date').textContent = fmtDayShort(currentDateKey);
+  g('cov-name').value = c ? c.name : (list.length ? '' : (myInitials || ''));
+  const st = c ? +c.startH : (hour != null ? hour : 7);
+  g('cov-start').value = String(st);
+  g('cov-end').value = String(c ? +c.endH : Math.min(24, st + 4));
+  g('cov-del').classList.toggle('hidden', !c);
+  g('cov-save').textContent = c ? 'SAVE' : 'ADD';
+  g('cov-err').classList.add('hidden');
+  covPick(color);
+  g('cov-bg').classList.remove('hidden');
+  setTimeout(() => { g('cov-name').focus(); g('cov-name').select(); }, 30);
+}
+function closeCovModal() { covEdit = null; document.getElementById('cov-bg').classList.add('hidden'); }
+function saveCovModal() {
+  if (!covEdit) return;
+  const g = x => document.getElementById(x);
+  const name = g('cov-name').value.trim().slice(0, 40);
+  const startH = +g('cov-start').value, endH = +g('cov-end').value;
+  const err = m => { g('cov-err').textContent = m; g('cov-err').classList.remove('hidden'); };
+  if (!name) return err('Who is on the floor?');
+  if (endH <= startH) return err('End has to be after start.');
+  const dk = currentDateKey, edit = covEdit;
+  withWho(by => {
+    const rec = { name, startH, endH, color: edit.color, by, ts: Date.now() };
+    if (db) {
+      if (edit.id) db.ref(`coverage/${dk}/${edit.id}`).set(rec);
+      else db.ref(`coverage/${dk}`).push(rec);
+    } else {
+      covCache[dk] = covCache[dk] || {};
+      covCache[dk][edit.id || ('L' + Date.now())] = rec;
+      renderCoverage();
+    }
+    closeCovModal();
+  });
+}
+function deleteCov() {
+  if (!covEdit || !covEdit.id) return;
+  const dk = currentDateKey, id = covEdit.id;
+  const prev = snapOf((covCache[dk] || {})[id]);
+  if (db) db.ref(`coverage/${dk}/${id}`).remove();
+  else { delete covCache[dk][id]; renderCoverage(); }
+  closeCovModal();
+  if (prev) undoToast(`Removed ${prev.name} from the floor`, () => {
+    if (db) db.ref(`coverage/${dk}/${id}`).set(prev);
+    else { covCache[dk] = covCache[dk] || {}; covCache[dk][id] = prev; renderCoverage(); }
+  });
+}
+
 /* ═══════════════════════════════
    DIALOGS — one place for roles, focus, Tab trapping and Esc.
    Esc closes only the topmost dialog; focus moves in when one opens and
@@ -7568,6 +7748,7 @@ renderEquip();
     ['invs-bg',         () => closeStorageRooms()],
     ['clr-bg',          () => closeClear()],
     ['flg-bg',          () => closeFlagDialog()],
+    ['cov-bg',          () => closeCovModal()],
     ['signin-bg',       null],
   ];
   const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]):not([type=hidden]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
