@@ -5295,17 +5295,11 @@ try { rsShowAll = localStorage.getItem('rsShowAll') === '1'; } catch (e) {}
 const rsOpen = new Set();
 function rsToggleAll(on) { rsShowAll = !!on; try { localStorage.setItem('rsShowAll', on ? '1' : '0'); } catch (e) {} document.querySelectorAll('#card-grid .rs-row').forEach(r => r.classList.toggle('open', rsShowAll || rsOpen.has(r.dataset.evkey))); }
 function rsToggle(btn) { const r = btn.closest('.rs-row'); const k = r.dataset.evkey; if (rsOpen.has(k)) rsOpen.delete(k); else rsOpen.add(k); r.classList.toggle('open', rsShowAll || rsOpen.has(k)); btn.setAttribute('aria-expanded', r.classList.contains('open')); }
-// On a narrow screen the timeline scrolls sideways: open it about an hour
-// before now (today) or before the first tech start (other days).
-function tlScrollToFocus(events) {
-  const wrap = document.querySelector('.tl-wrap'), grid = document.getElementById('tl-grid');
-  if (!wrap || !grid || wrap.scrollWidth <= wrap.clientWidth + 4) return;
-  let h = currentDateKey === todayKey() ? liveNowH() : null;
-  if (h == null) { const ts = (events || []).filter(e => !e.allDay).map(e => e.hasTech ? techStartH(e) : e.startH); h = ts.length ? Math.min(...ts) : null; }
-  if (h == null) return;
-  const lbl = grid.querySelector('.tl-rlabel'), lw = lbl ? lbl.offsetWidth : 0;
-  const x = ((Math.max(TL_START, h - 1) - TL_START) / TL_HOURS) * (grid.offsetWidth - lw);
-  wrap.scrollLeft = Math.max(0, x);
+// On a narrow screen the timeline scrolls sideways: always open it at the
+// start of the day (left edge), not at now.
+function tlScrollToFocus() {
+  const wrap = document.querySelector('.tl-wrap');
+  if (wrap) wrap.scrollLeft = 0;
 }
 // The team's own short names for rooms (from the room abbreviations doc).
 // The timeline shows these; a room not listed drops its building
