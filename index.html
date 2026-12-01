@@ -1388,8 +1388,6 @@ html{scrollbar-gutter:stable;}
 .tl-cov-mtg span{position:absolute;top:0;left:0;height:15px;line-height:15px;white-space:nowrap;text-align:left;background:#a855f7;color:#fff;padding:0 5px;border-radius:0 0 4px 0;}
 .tl-cov-mtg.out{opacity:.35;}
 .tl-cov-seg{z-index:3;}
-.cov-swap{font-family:var(--font-sans);font-size:11px;font-weight:700;background:none;border:1px dashed var(--border2);color:var(--text2);border-radius:6px;padding:8px 10px;cursor:pointer;align-self:flex-start;}
-.cov-swap:hover{color:var(--text);}
 .eqm select:disabled, .eqm input:disabled{opacity:.6;}
 .tl-evt.cov-hl, .card.cov-hl{outline:2px solid var(--hl);outline-offset:1px;}
 .card.cov-hl{outline-width:3px;outline-offset:2px;}
@@ -1575,6 +1573,8 @@ body.add-mode .tl-title{display:block;}
 @media (max-width:720px){
   #card-grid .card.rs-row{grid-template-columns:72px 1fr;gap:10px 12px;padding:12px;}
   .rs-row .rs-time{font-size:18px;}
+  .rs-row .rs-time .nw{white-space:normal;}
+  .rs-row .rs-time{min-width:0;}
   .rs-row .rs-ev{grid-column:1 / 3;}
   .rs-row .rs-act{grid-column:1 / 3;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;}
   .rs-row .signoff-bar{flex:1 1 100%;}
@@ -1763,6 +1763,166 @@ body.add-mode .tl-title{display:block;}
 .notes-add-btn{background:var(--btn-primary);color:#fff;}
 .tl-cov-mtg span{background:#8B3FD9;font-size:11px;height:17px;line-height:17px;}
 
+
+/* ═════════ OVERHAUL — claims ═════════ */
+.tl-claim{flex:0 0 auto;font-family:var(--font-sans);font-size:10.5px;font-weight:700;line-height:1;padding:3px 5px;border-radius:4px;
+  background:color-mix(in srgb,var(--c) 22%,var(--surface));color:var(--text);border:1px solid var(--c);}
+.tl-claim.none{background:transparent;border:1.5px dashed var(--red-text);color:var(--red-text);padding:2px 5px;}
+.tl-evt:has(.tl-signoff) .tl-claim{display:none;}
+.rs-claim{margin-top:8px;}
+.claim-btn{font-family:var(--font-sans);font-size:13px;font-weight:700;border-radius:6px;padding:5px 12px;cursor:pointer;
+  border:1.5px dashed var(--red-text);background:transparent;color:var(--red-text);}
+.claim-btn:hover{background:var(--red-bg);}
+.claim-btn.on{border:1px solid var(--c);border-style:solid;background:color-mix(in srgb,var(--c) 18%,var(--surface));color:var(--text);min-width:44px;}
+.dm-claim{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface2);}
+.dm-claim[hidden]{display:none;}
+.dm-claim-lbl{font-size:13.5px;color:var(--text2);margin-right:4px;}
+.claim-opt{font-family:var(--font-sans);font-size:14px;font-weight:700;min-width:44px;min-height:36px;padding:4px 10px;border-radius:8px;border:1px solid var(--border2);background:var(--surface);color:var(--text);cursor:pointer;}
+.claim-opt:hover{border-color:var(--c);}
+.claim-opt.on{background:color-mix(in srgb,var(--c) 24%,var(--surface));border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);}
+.claim-rel{margin-left:auto;font-family:var(--font-sans);font-size:13px;border:0;background:none;color:var(--muted2);text-decoration:underline;cursor:pointer;padding:6px 2px;}
+.fl-chip.fl-unclaimed{border:1.5px dashed var(--red-text);color:var(--red-text);background:transparent;font-weight:700;}
+.fl-chip.fl-unclaimed.active{background:var(--red-bg);}
+.fl-allclaimed{font-size:12.5px;color:var(--ok);font-weight:700;margin-left:4px;}
+.wk-claim{font-size:10.5px;font-weight:700;line-height:1;padding:2px 4px;border-radius:3px;border:1px solid var(--c);color:var(--text);background:color-mix(in srgb,var(--c) 20%,var(--surface));}
+.wk-claim.none{border:1.5px dashed var(--red-text);color:var(--red-text);background:transparent;}
+.wk-uncl{color:var(--red-text);font-weight:700;}
+@media (max-width:720px){ .claim-btn{min-height:44px;padding:8px 14px;} .claim-opt{min-height:44px;} }
+
+/* ═════════ OVERHAUL — schedule strip (thin) ═════════ */
+.tl-cov{margin:0 0 4px;}
+.tl-cov-lbl{font-size:12px;}
+.tl-cov-track{min-height:16px;border-bottom:1px solid var(--border);}
+.tl-cov-seg{height:13px;padding:0 6px;gap:6px;border-radius:3px;border-width:1px;border-left-width:3px;font-size:10px;line-height:13px;
+  background:color-mix(in srgb,var(--c) 16%,transparent);}
+.tl-cov-seg b{font-weight:700;}
+.tl-cov-seg span{font-size:9.5px;opacity:.75;}
+.tl-cov-seg .cov-dot{width:5px;height:5px;}
+.tl-cov-mtg span{height:13px;line-height:13px;font-size:10px;padding:0 5px;}
+.tl-cov-mtg{background:color-mix(in srgb,#8B3FD9 8%,transparent);}
+.tl-cov-empty{font-size:11px;}
+
+/* claim mode */
+.claimmode-btn{font-family:var(--font-sans);font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid var(--border2);background:var(--surface);color:var(--text);cursor:pointer;margin-left:4px;}
+.claimmode-btn:hover{border-color:var(--text);}
+#week-wrap .claimmode-btn{margin-left:12px;}
+.claim-bar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:680;display:flex;align-items:center;gap:10px;flex-wrap:nowrap;white-space:nowrap;
+  max-width:calc(100vw - 24px);padding:10px 12px 10px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--border2);box-shadow:0 14px 40px var(--shadow);}
+.claim-bar.hidden{display:none;}
+.cb-lbl{font-size:14px;font-weight:700;}
+.cb-people{display:flex;gap:6px;}
+.cb-hint{font-size:13px;color:var(--muted2);}
+.cb-done{font-family:var(--font-sans);font-size:14px;font-weight:700;padding:8px 16px;border-radius:8px;border:1px solid var(--btn-primary);background:var(--btn-primary);color:#fff;cursor:pointer;margin-left:auto;}
+body.claiming .tl-evt,body.claiming .wk-evt,body.claiming #card-grid .rs-row{cursor:cell;}
+body.claiming .tl-evt:hover,body.claiming .wk-evt:hover{outline:2px solid var(--text);outline-offset:1px;}
+body.claiming{padding-bottom:90px;}
+@keyframes claimFlash{0%{box-shadow:0 0 0 4px var(--text);}100%{box-shadow:0 0 0 0 transparent;}}
+.claim-flash{animation:claimFlash .5s ease-out;}
+@media (max-width:720px){
+  .claim-bar{left:8px;right:8px;transform:none;bottom:calc(70px + env(safe-area-inset-bottom));max-width:none;gap:8px;flex-wrap:wrap;white-space:normal;}
+  .cb-hint{order:5;flex-basis:100%;font-size:12.5px;}
+  body.claiming{padding-bottom:180px;}
+}
+.claim-other{font-family:var(--font-sans);font-size:13.5px;width:150px;min-height:36px;padding:4px 10px;border-radius:8px;border:1px dashed var(--border2);background:var(--surface);color:var(--text);}
+.claim-other:focus{outline:none;border-style:solid;border-color:var(--text);}
+.cb-people{flex-wrap:wrap;align-items:center;}
+@media (max-width:720px){ .claim-other{min-height:44px;width:100%;flex-basis:100%;font-size:16px;} }
+
+/* ═════════ OVERHAUL — header, round 2 ═════════ */
+/* one date (in the picker); the header keeps a quiet clock without seconds */
+.hdr-date{display:none!important;}
+.hdr-clock{font-size:14px;color:var(--muted2);font-weight:400;}
+/* day row: two control sizes — 40px buttons, 28px chips */
+.day-switch-wrap{align-items:center;}
+.day-switch-wrap .qa-group{margin-left:0;flex-wrap:nowrap;gap:8px;order:10;}
+.day-switch-wrap .qa-btn,.dsw-icon,.search-input{height:40px;box-sizing:border-box;}
+.day-switch-wrap .qa-btn{display:inline-block;line-height:38px;padding:0 14px;font-size:14px;border-radius:8px;white-space:nowrap;}
+.dsw-up{font-size:14px;font-weight:400;color:var(--text);padding:0 12px;}
+.dsw-up-t{font-size:14px;}
+.day-switch-wrap .search-wrap{flex:0 1 240px;min-width:180px;position:relative;}
+.search-input{padding-right:34px;font-size:14px;}
+.search-kbd{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-family:var(--font-mono);font-size:11px;line-height:1;color:var(--muted2);
+  border:1px solid var(--border2);border-bottom-width:2px;border-radius:4px;padding:2px 5px;pointer-events:none;}
+.search-input:focus + .search-kbd,.search-input:not(:placeholder-shown) + .search-kbd{display:none;}
+/* provenance moves to the Upload tooltip */
+#shared-schedule-label{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+/* team chips: dot = on shift now; outline + tint only when tapped */
+.fl-chip{height:28px;box-sizing:border-box;padding:0 10px 0 8px;border-color:var(--border);gap:0;}
+.fl-chip::before{margin-right:6px;}
+.fl-chip.now{border-color:var(--border);}
+.fl-chip::before{opacity:.35;}
+.fl-chip.now::before{opacity:1;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent);}
+.fl-chip.off{opacity:1;color:var(--muted2);}
+.fl-chip.active{box-shadow:none;border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--surface));color:var(--text);}
+/* one claim control */
+.claim-status{height:28px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 10px;border-radius:6px;font-family:var(--font-sans);font-size:13px;font-weight:700;cursor:pointer;
+  border:1px solid color-mix(in srgb,var(--ok) 55%,var(--border));background:transparent;color:var(--ok);white-space:nowrap;}
+.claim-status.open{border:1.5px dashed var(--red-text);color:var(--red-text);}
+.claim-status:hover{background:var(--surface);}
+/* next tech start: the second thing you read */
+.upcoming-ts-wrap{padding:8px 0;}
+.uts-label{font-size:14px;color:var(--text2);}
+.uts-first{font-size:15px;}
+.uts-first b{font-size:17px;}
+/* the old Key/add row is gone */
+.legend.emptied{display:none!important;}
+.tl-hlabel:first-child{display:flex;align-items:flex-end;}
+.tl-hlabel .key-btn{display:inline-flex!important;font-size:13px;color:var(--muted2);padding:2px 6px;margin:0 0 0 6px;border-radius:6px;border:1px solid var(--border);background:var(--surface);cursor:pointer;order:0;}
+.tl-hlabel .key-btn:hover{color:var(--text);border-color:var(--border2);}
+.key-pop{position:fixed;z-index:690;display:grid;grid-template-columns:auto auto;gap:8px 18px;padding:12px 14px;border-radius:10px;border:1px solid var(--border2);background:var(--surface);box-shadow:0 14px 40px var(--shadow);font-size:13px;color:var(--text2);}
+.key-pop.hidden{display:none;}
+.key-pop .li{display:flex;align-items:center;gap:6px;white-space:nowrap;}
+@media (min-width:721px){ .view-tabs{order:0;flex-basis:auto;margin-left:auto!important;} .hdr-right{order:1;} }
+@media (max-width:1100px) and (min-width:721px){ .day-switch-wrap .qa-group{order:4;margin-left:auto;} }
+@media (max-width:1500px) and (min-width:721px){ .day-switch-wrap .qa-long{display:none;} .db-floor .fl-lbl{display:none;} .day-switch-wrap{gap:10px;} }
+@media (max-width:1600px) and (min-width:721px){
+  #search-toggle{display:inline-flex;align-items:center;justify-content:center;}
+  .day-switch-wrap .search-wrap{display:none;}
+  .day-switch-wrap.search-open .search-wrap{display:block;order:11;flex:1 1 100%;}
+}
+@media (max-width:720px){
+  .day-switch-wrap .qa-group{flex:1 1 100%;justify-content:flex-end;}
+  .day-switch-wrap .qa-btn{height:44px;}
+  .uts-first{font-size:14px;} .uts-first b{font-size:15px;}
+  .claim-status,.fl-chip{height:32px;}
+}
+
+/* phone header: fit the date, tighter chip rows, 40px+ targets */
+@media (max-width:720px){
+  .dp-main{font-size:17px!important;padding:4px 4px!important;}
+  .db-floor .fl-lbl,.fl-sub,.cs-verb{display:none;}
+  .fl-chip,.claim-status{height:40px;}
+  .day-switch-wrap .qa-group{flex:0 0 auto;margin-left:auto;}
+  .uts-head{min-height:40px;}
+  /* row 1: date picker alone · row 2: team + claims · row 3: search, upload, add */
+  .day-switch-wrap .day-picker{order:1;flex:1 1 100%!important;}
+  .day-switch-wrap .shared-schedule-banner{order:2;flex:1 1 100%;}
+  #search-toggle,.dsw-up{order:3;}
+  .day-switch-wrap .qa-group{order:4;}
+  .day-switch-wrap.search-open .search-wrap{order:5!important;}
+}
+
+/* phone header v2: date · one chip line · next start. Search + add live under the calendar. */
+.tl-foot{display:none;}
+.set-act-upload{display:none;}
+@media (max-width:720px){
+  .set-act-upload{display:block;}
+  #search-toggle,.dsw-up,.fl-ref{display:none!important;}
+  .day-switch-wrap .shared-schedule-banner{overflow-x:auto;scrollbar-width:none;}
+  .day-switch-wrap .shared-schedule-banner::-webkit-scrollbar{display:none;}
+  .db-floor{flex-wrap:nowrap!important;white-space:nowrap;}
+  .db-floor .claim-status{margin-left:auto;}
+  .tl-foot{display:flex;align-items:center;gap:8px;position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:30;
+    margin:6px 0 0;padding:8px 12px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--border);}
+  .tl-foot .search-wrap{display:block!important;flex:1 1 auto;min-width:0;padding:0!important;position:relative;margin:0;}
+  .tl-foot .search-input{height:44px;width:100%;font-size:16px;padding-left:12px!important;padding-right:12px;}
+  .tl-foot .search-kbd{display:none;}
+  .tl-foot .search-count{position:absolute;bottom:calc(100% + 14px);left:0;padding:4px 8px;border-radius:6px;background:var(--surface);border:1px solid var(--border);min-height:0;}
+  .tl-foot .search-count.hidden,.tl-foot .search-count:empty{display:none;}
+  .tl-foot .qa-group{flex:0 0 auto;margin:0;gap:6px;}
+  .tl-foot .qa-btn{height:44px;display:inline-block;line-height:42px;padding:0 12px;font-size:14px;border-radius:8px;white-space:nowrap;}
+  body.panel-open .tl-foot,body.claiming .tl-foot{visibility:hidden;}
+}
 </style>
 </head>
 <body>
@@ -1987,18 +2147,22 @@ body.add-mode .tl-title{display:block;}
   </div>
 </div>
 
+<div class="claim-bar hidden" id="claim-bar" role="region" aria-label="Claiming events">
+  <span class="cb-lbl">Claiming as</span><span class="cb-people" id="cb-people"></span>
+  <span class="cb-hint" id="cb-hint">Tap events to claim · tap again to release</span>
+  <button type="button" class="cb-done" onclick="stopClaimMode()">Done</button>
+</div>
 <!-- WHO'S ON THE FLOOR -->
 <div class="eqm-bg hidden" id="cov-bg" onclick="if(event.target===this)closeCovModal()">
   <div class="eqm" role="dialog" aria-modal="true">
-    <div class="eqm-title" id="cov-title">On the floor</div>
+    <div class="eqm-title" id="cov-title">Schedule</div>
     <div class="eqm-for" id="cov-date"></div>
-    <label class="eqm-wide">Who<input id="cov-name" type="text" maxlength="48" placeholder="e.g. CS · FSH setup, or DC · UTH" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();saveCovModal();}"></label>
+    <label class="eqm-wide">Who<input id="cov-name" type="text" maxlength="48" placeholder="e.g. CS · FSH setup, or DC · late" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();saveCovModal();}"></label>
     <div class="eqm-grid">
       <label>From<select id="cov-start" onchange="covTimesChanged('s')"></select></label>
       <label>To<select id="cov-end" onchange="covTimesChanged('e')"></select></label>
     </div>
-    <div class="eqm-hint">Put a zone (UTH / DTH) or a building code (FSH, CEC…) in the name and that person's highlight picks it up. Rough guide only — still confirm every event is covered.</div>
-    <button type="button" class="cov-swap hidden" id="cov-swap" onclick="covSwapWeek()">⇄ Swap UTH / DTH from this day on</button>
+    <div class="eqm-hint">Shows who is on the floor and when. Events are covered by claiming them, not by this strip.</div>
     <div class="eqm-err hidden" id="cov-err"></div>
     <div class="eqm-btns">
       <button class="eqm-cancel evm-del hidden" id="cov-del" onclick="deleteCov()">Delete</button>
@@ -2026,6 +2190,7 @@ body.add-mode .tl-title{display:block;}
       </select>
     </label>
     <span class="wk-summary" id="wk-summary"></span>
+    <button type="button" class="claimmode-btn" onclick="startClaimMode()">Claim events</button>
   </div>
   <div class="wk-flagged hidden" id="wk-flagged"></div>
   <div class="wk-grid" id="wk-grid"></div>
@@ -2064,7 +2229,8 @@ body.add-mode .tl-title{display:block;}
   <button type="button" class="dsw-icon dsw-up" onclick="pickWorksheet()" aria-label="Upload worksheet" title="Upload a setup worksheet PDF">↑<span class="dsw-up-t"> Upload</span></button>
   <!-- SEARCH — beside the day picker; press / to jump here -->
   <div class="search-wrap" id="search-wrap">
-    <input class="search-input" id="search-input" type="search" placeholder="Search events, rooms, equipment…   /" aria-label="Search (press /)" oninput="handleSearch()" onkeydown="if(event.key==='Escape'){this.value='';handleSearch();this.blur();toggleSearch(false);}" onblur="if(!this.value)setTimeout(()=>toggleSearch(false),150)">
+    <input class="search-input" id="search-input" type="search" placeholder="Search events, rooms, gear" aria-label="Search (press /)" oninput="handleSearch()" onkeydown="if(event.key==='Escape'){this.value='';handleSearch();this.blur();toggleSearch(false);}" onblur="if(!this.value)setTimeout(()=>toggleSearch(false),150)">
+    <kbd class="search-kbd" aria-hidden="true">/</kbd>
     <div class="search-count hidden" id="search-count"></div>
   </div>
 </div>
@@ -2116,6 +2282,8 @@ body.add-mode .tl-title{display:block;}
     <div class="li"><span class="labor-flag" style="margin:0 6px 0 0"></span>Labor</div>
     <div class="li"><span class="ld-lead lab"></span>Labor call</div>
     <div class="li"><span class="ld-ss">☐</span>Set/strike</div>
+    <div class="li"><span class="tl-claim" style="--c:#3b82f6">DC</span>&nbsp;Claimed</div>
+    <div class="li"><span class="tl-claim none">?</span>&nbsp;Unclaimed</div>
     <span class="qa-group">
       <button class="qa-btn qa-btn-eq" id="qs-btn" onclick="quickAddSetStrike()" title="Add a set up and/or strike for the day you're viewing">+ <span class="qa-long">Add </span>set/strike</button>
       <button class="qa-btn" id="qa-btn" onclick="toggleAddMode()" title="Add a manual event: click here, then click a time on a room's timeline row">+ <span class="qa-long">Add </span>event</button>
@@ -2136,6 +2304,7 @@ body.add-mode .tl-title{display:block;}
       <div class="now-label" id="now-label"></div>
     </div>
     </div>
+    <div class="tl-foot" id="tl-foot"></div>
   </div>
   <div class="scroll-hint">← scroll →</div>
 
@@ -2632,6 +2801,7 @@ function updateDayBar() {
   label.textContent = m && m.by
     ? `${rel} — uploaded by ${m.by}${m.at ? ' at ' + m.at : ''}`
     : `${rel} — from your upload`;
+  { const up = document.querySelector('.dsw-up'); if (up) up.title = label.textContent + ' · upload a new setup worksheet PDF'; }
   const n = document.getElementById('day-notice');
   const show = dayNotice && dayNotice.forKey === currentDateKey;
   n.textContent = show ? dayNotice.text : '';
@@ -3174,6 +3344,7 @@ function renderThemeMenu() {
   const acts = document.createElement('div');
   acts.className = 'set-acts';
   acts.innerHTML = '<div class="theme-menu-grp">More</div>' +
+    '<button class="set-act set-act-upload" onclick="closeThemeMenu();pickWorksheet()">Upload worksheet</button>' +
     '<button class="set-act" id="print-btn" onclick="closeThemeMenu();printSchedule()">Print schedule</button>' +
     '<div class="theme-menu-grp">Data</div>' +
     `<button class="set-act" id="backup-btn" onclick="closeThemeMenu();downloadBackup()">Download backup <small>${escapeHtml(lastBackupLabel())}</small></button>` +
@@ -3446,6 +3617,7 @@ function setTlWindow(events) {
     let h = '<div class="tl-hlabel"></div>';
     for (let i = lo; i < hi; i++) { const d = i % 12 || 12; h += `<div class="tl-hlabel">${d}${i < 12 || i === 24 ? 'a' : 'p'}</div>`; }
     hrs.innerHTML = h;
+    placeKeyBtn();
   }
   const rng = document.getElementById('tl-range');
   if (rng) rng.textContent = `Timeline ${fmtH(lo)} – ${hi >= 24 ? 'midnight' : fmtH(hi)}`;
@@ -4739,13 +4911,14 @@ let detailCurrentEv = null;
 let detailCurrentKey = null;
 
 function openDetailModal(ev, evKey) {
+  if (claimMode) { if (needsClaim(ev)) claimModeTap(currentDateKey, evKey); return; }
   hideTooltip();
   detailCurrentEv  = ev;
   detailCurrentKey = evKey;
 
   if (!document.getElementById('detail-modal-bg').classList.contains('hidden')) {} else detailOpener = document.activeElement;
   document.getElementById('dm-room').innerHTML = `<b>${escapeHtml(roomCodeOf(ev.room))}</b> ${escapeHtml(roomNameOf(ev.room))}` +
-    (typeof roomZone === 'function' ? `<span class="zone">${roomZone(ev.room) || 'No coverage'}</span>` : '');
+    '';
   document.getElementById('dm-name').textContent = ev.name;
   document.getElementById('dm-sticky').textContent = ev.name;
   document.getElementById('dm-time').textContent = ev.allDay ? 'All day' : fmtRange(ev.startH, ev.endH);
@@ -4761,7 +4934,7 @@ function openDetailModal(ev, evKey) {
   cl.textContent = ev.client || ''; cl.classList.toggle('hidden', !ev.client);
 
   const state = signoffCache[evKey] || {};
-  let body = flagNoteHtml(getFlag(currentDateKey, evKey));
+  let body = `<div class="dm-claim" id="dm-claim" hidden></div>` + flagNoteHtml(getFlag(currentDateKey, evKey));
 
   // Badges row
   // Tech start lives on the sign-off button and EC in the details row, so
@@ -4844,6 +5017,7 @@ function openDetailModal(ev, evKey) {
 
   document.getElementById('dm-body').innerHTML = body;
   document.getElementById('dm-actions').innerHTML = acts;
+  paintPanelClaim();
   document.getElementById('dm-scroll').scrollTop = 0;
   document.getElementById('detail-modal').classList.remove('scrolled');
   document.querySelectorAll('.tl-evt.sel, .rs-row.sel').forEach(x => x.classList.remove('sel'));
@@ -5406,13 +5580,12 @@ function renderCards(events) {
     if (nowH != null && nowH >= ev.endH && !ev.allDay) card.classList.add('card-ended');
 
     const ts = startOf(ev), cd = getCountdownText(ev.startH, ev.endH, ev.allDay);
-    const zone = typeof roomZone === 'function' ? roomZone(ev.room) : null;
     const lab = laborStartH(ev);
     const labEarly = ev.hasTech && lab != null && lab < techStartH(ev);
     let h = `<div class="rs-time">` +
       (ev.allDay ? `<b>All day</b>` : `<small class="cap">${ev.hasTech ? 'Tech start' : 'Starts'}</small><b>${fmtH(ts)}</b><small>Event<br><span class="nw">${fmtH(ev.startH)}–${ev.endH >= 24 ? 'midnight' : fmtH(ev.endH)}</span></small>`) +
       `<span class="evt-countdown ${cd.cls}" data-start="${ev.startH}" data-end="${ev.endH}">${cd.text}</span></div>`;
-    h += `<div class="rs-room"><div class="code">${escapeHtml(roomCodeOf(ev.room))}</div><div class="rn">${escapeHtml(roomNameOf(ev.room))}</div><span class="zone">${zone || 'No coverage'}</span></div>`;
+    h += `<div class="rs-room"><div class="code">${escapeHtml(roomCodeOf(ev.room))}</div><div class="rn">${escapeHtml(roomNameOf(ev.room))}</div>${needsClaim(ev) ? '<div class="rs-claim"></div>' : ''}</div>`;
     h += `<div class="rs-ev evt"><h3 class="evt-name">${escapeHtml(ev.name)}</h3>` +
       `<div class="evt-client">${escapeHtml(ev.client || '')}${ev.ec ? `<span class="ecx" title="Event coordinator">EC ${escapeHtml(ev.ec)}</span>` : ''}${ev.manual ? `<span class="ecx manual-badge" title="Added manually${ev.manualBy ? ' by ' + escapeHtml(ev.manualBy) : ''}">Manual</span>` : ''}${ev.hasFood ? '<span class="ecx" title="Food or beverage">Catering</span>' : ''}</div>`;
     const sum = gearSummary(ev);
@@ -5458,6 +5631,7 @@ function renderCards(events) {
   });
 
   applyAllSignoffs();
+  paintClaims();
   if (typeof applyCovHighlight === 'function') applyCovHighlight();
   filterCards();
   applySearch();
@@ -5612,7 +5786,7 @@ function tickClock() {
   const ap = h >= 12 ? 'PM' : 'AM';
   h = h % 12 || 12;
   document.getElementById('hdr-clock').textContent =
-    h + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0') + ' ' + ap;
+    h + ':' + String(m).padStart(2,'0') + ' ' + ap;
   // The header is always the real date beside the real clock; the day being
   // viewed lives in the day picker.
   const dEl = document.getElementById('hdr-date');
@@ -5900,6 +6074,7 @@ async function renderWeek() {
 }
 
 function jumpToEvent(dateKey, evKey) {
+  if (claimMode && evKey) { claimModeTap(dateKey, evKey); return; }
   setView('schedule');
   Promise.resolve(selectDay(dateKey)).then(() => {
     if (!evKey) return;
@@ -5984,6 +6159,7 @@ function paintWeek() {
       const sorted = weekOrder(events);
       totalEvents += sorted.length;
       cnt.textContent = sorted.length + (weekSort === 'labor-only' ? ' labor' : (sorted.length === 1 ? ' event' : ' events'));
+      let unclaimedDay = 0;
       sorted.forEach(ev => {
         const evKey = makeEventKey(ev);
         const fl = getFlag(k, evKey);
@@ -6010,6 +6186,14 @@ function paintWeek() {
           icons.appendChild(tg);
         }
         if (fl) { const f = document.createElement('span'); f.className = 'wk-flag-ic'; f.textContent = FLAG_ICON; f.title = 'Flagged'; icons.appendChild(f); }
+        if (needsClaim(ev) && (getClaim(k, evKey) || claimOpen(k))) {
+          const c = getClaim(k, evKey), cb = document.createElement('span');
+          cb.className = 'wk-claim' + (c ? '' : ' none');
+          cb.textContent = c ? c.who : '?';
+          cb.title = c ? 'Claimed by ' + c.who : 'Unclaimed';
+          if (c) cb.style.setProperty('--c', covHex(c.who)); else { unclaimedDay++; chip.classList.add('wk-unclaimed'); }
+          icons.appendChild(cb);
+        }
         time.appendChild(icons);
         chip.appendChild(time);
 
@@ -6029,6 +6213,7 @@ function paintWeek() {
         }
         list.appendChild(chip);
       });
+      if (unclaimedDay) { const u = document.createElement('span'); u.className = 'wk-uncl'; u.textContent = unclaimedDay + ' unclaimed'; cnt.appendChild(document.createTextNode(' · ')); cnt.appendChild(u); }
     }
     col.appendChild(list);
     grid.appendChild(col);
@@ -6322,6 +6507,7 @@ function toggleHdrMenu() {
 }
 
 function setView(v) {
+  setTimeout(() => { if (claimMode) paintClaimBar(); }, 0);
   try { setAddMode(false); } catch (e) {}
   document.body.classList.toggle('view-equip', v === 'equip');
   document.body.classList.toggle('view-week', v === 'week');
@@ -6449,7 +6635,7 @@ function addEquipMarkers(cells, room) {
 
 function refreshTimelineMarkers() {
   try { hideEqPop(); } catch (e) {}
-  try { if (currentDateKey && typeof allEvents !== 'undefined' && allEvents.length) { renderTimeline(allEvents); positionNowLine(); } } catch (e) {}
+  try { if (currentDateKey && typeof allEvents !== 'undefined' && allEvents.length) { renderTimeline(allEvents); positionNowLine(); paintClaims(); } } catch (e) {}
 }
 
 function equipForDay(dateKey) {
@@ -7431,15 +7617,14 @@ renderEquip();
    Firebase:
      coverage/<dateKey>/<id>        = { name, startH, endH, from?, by, ts }  day additions / day edits
      coverage/<dateKey>/_out/<rid>  = { by, ts }                             routine block off for the day
-     coverageSwap/<dateKey>         = true                                   UTH/DTH rotation flips from that day on
+     claims/<dateKey>/<evKey>       = { who, by, at }                        who has claimed an event
    The routine itself lives here — change it in COV_ROUTINE.
 ═══════════════════════════════ */
 const COV_ROUTINE = {
-  anchor: '2026-11-30',   // a weekday on which the "A" zones apply; they alternate every weekday after
   people: [
-    { rid: 'r-CS',  who: 'CS',       s: 7,    e: 15.5, note: 'on call' },
-    { rid: 'r-DC',  who: 'DC',       s: 8,    e: 16.5, zoneA: 'DTH', zoneB: 'UTH' },
-    { rid: 'r-KM',  who: 'KM',       s: 9,    e: 17.5, zoneA: 'UTH', zoneB: 'DTH' },
+    { rid: 'r-CS',  who: 'CS',       s: 7,    e: 15.5 },
+    { rid: 'r-DC',  who: 'DC',       s: 8,    e: 16.5 },
+    { rid: 'r-KM',  who: 'KM',       s: 9,    e: 17.5 },
     { rid: 'r-OPS', who: 'Ops Lead', s: 17.5, e: 24,   note: 'evening', ref: true },
   ],
   meetings: [
@@ -7447,23 +7632,8 @@ const COV_ROUTINE = {
     { rid: 'm-log',  dow: 3, s: 14, e: 15, label: 'Logistics',          short: 'Logistics', who: 'CS' },
   ],
 };
-// Zones by building code. OUT is split by space; anything not listed is no coverage.
-const ZONE_BY_CODE = {
-  BSLC: 'DTH', BUN: 'DTH', LCVA: 'DTH', CEC: 'DTH', FSH: 'DTH', GAB: 'DTH', JMC: 'DTH',
-  AYRS: 'UTH', BMRC: 'UTH', FCOM: 'UTH', INMN: 'UTH', MCWH: 'UTH',
-};
-function roomZone(room) {
-  const r = String(room || '').trim(), code = r.split(/\s+/)[0].toUpperCase();
-  if (code === 'OUT') {
-    if (/upper/i.test(r) || /freedom plaza/i.test(r)) return 'UTH';
-    if (/lawn|bell tower|beaman patio|soccer field drive/i.test(r)) return 'DTH';  // plain "The Lawn" = DTH
-    return null;
-  }
-  return ZONE_BY_CODE[code] || null;
-}
-
 const COV_COLORS = ['#3b82f6', '#22c55e', '#f59e0b', '#a855f7', '#ec4899', '#14b8a6', '#ef4444', '#84cc16'];
-const COV_FIXED = { CS: '#f59e0b', DC: '#3b82f6', KM: '#22c55e', OPS: '#94a3b8', ALL: '#a855f7' };
+const COV_FIXED = { CS: '#f59e0b', DC: '#3b82f6', KM: '#22c55e', OPS: '#94a3b8', ALL: '#a855f7', UNCLAIMED: '#e11d48' };
 function covPerson(name) { return String(name || '').trim().split(/[\s·(,+\/]+/)[0].toUpperCase(); }
 function covHex(name) {
   const k = covPerson(name);
@@ -7472,7 +7642,7 @@ function covHex(name) {
   return COV_COLORS[h % COV_COLORS.length];
 }
 
-let covCache = {}, covSwap = {};
+let covCache = {};
 let covListenerAttached = false;
 let covEdit = null;     // the block being edited
 let covHighlight = null; // person key whose events are outlined
@@ -7480,35 +7650,19 @@ function attachCovListener() {
   if (!db || covListenerAttached) return;
   covListenerAttached = true;
   db.ref('coverage').on('value', snap => { covCache = snap.val() || {}; covChanged(); });
-  db.ref('coverageSwap').on('value', snap => { covSwap = snap.val() || {}; covChanged(); });
+  db.ref('claims').on('value', snap => { claimsCache = snap.val() || {}; claimsChanged(); });
 }
 function covChanged() { renderCoverage(); updateFloorNow(); applyCovHighlight(); }
 
 function mondayOf(dk) { const d = keyToDate(dk); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return dateToKey(d); }
-// UTH/DTH alternate every weekday (Fri → Mon counts as one step).
-// Each swap entry flips the rotation from its day onward.
-function weekdaysBetween(a, b) {   // signed count of weekdays from a to b
-  const sign = b >= a ? 1 : -1; let n = 0;
-  const d = keyToDate(sign > 0 ? a : b), end = keyToDate(sign > 0 ? b : a);
-  while (d < end) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w >= 1 && w <= 5) n++; }
-  return n * sign;
-}
-function covDayIsA(dk) {
-  const n = weekdaysBetween(COV_ROUTINE.anchor, dk);
-  const flips = Object.keys(covSwap || {}).filter(k => covSwap[k] && k <= dk).length;
-  return ((((n + flips) % 2) + 2) % 2) === 0;
-}
-function routineLabel(p, dk) {
-  if (p.zoneA) return `${p.who} · ${covDayIsA(dk) ? p.zoneA : p.zoneB}`;
-  return p.note ? `${p.who} · ${p.note}` : p.who;
-}
+function routineLabel(p) { return p.note ? `${p.who} · ${p.note}` : p.who; }
 // Every block for a day: routine (minus anything marked out), meetings, and that day's additions.
 function covBlocks(dk) {
   const day = covCache[dk] || {}, out = day._out || {};
   const dow = keyToDate(dk).getDay(), weekday = dow >= 1 && dow <= 5;
   const list = [];
   if (weekday) {
-    COV_ROUTINE.people.forEach(p => list.push({ id: p.rid, rid: p.rid, kind: p.ref ? 'ref' : 'routine', name: routineLabel(p, dk), startH: p.s, endH: p.e, out: !!out[p.rid], person: p }));
+    COV_ROUTINE.people.forEach(p => list.push({ id: p.rid, rid: p.rid, kind: p.ref ? 'ref' : 'routine', name: routineLabel(p), startH: p.s, endH: p.e, out: !!out[p.rid], person: p }));
     COV_ROUTINE.meetings.filter(m => m.dow === dow).forEach(m => list.push({ id: m.rid, rid: m.rid, kind: 'meeting', name: `${m.label} · ${m.who === 'ALL' ? 'everyone' : m.who}`, short: m.short + (m.who === 'ALL' ? '' : ' · ' + m.who), who: m.who, startH: m.s, endH: m.e, out: !!out[m.rid] }));
   }
   Object.entries(day).forEach(([id, c]) => {
@@ -7518,7 +7672,6 @@ function covBlocks(dk) {
   return list.sort((a, b) => a.startH - b.startH);
 }
 function covForDay(dk) { return covBlocks(dk).filter(b => !b.out && b.kind !== 'meeting'); }
-const covZones = name => (String(name).match(/\b(UTH|DTH)\b/gi) || []).map(z => z.toUpperCase());
 
 function renderCoverage() {
   const row = document.getElementById('tl-cov');
@@ -7538,9 +7691,9 @@ function renderCoverage() {
   const lanes = Math.max(1, ends.length);
   const end = TL_START + TL_HOURS;
   const rng = c => fmtH(c.startH) + '–' + (c.endH >= 24 ? 'close' : fmtH(c.endH));
-  const top = meetings.length ? 17 : 0;   // meetings get a thin band above the people
-  let h = `<div class="tl-cov-lbl">On the floor</div><div class="tl-cov-track" id="tl-cov-track" style="height:${top + lanes * 24 + 2}px" title="Click empty space to add coverage for this day">`;
-  if (!strip.length) h += `<span class="tl-cov-empty">+ add who's covering the floor</span>`;
+  const LANE = 15, top = meetings.length ? 14 : 0;   // thin lanes; meetings get a thin band above the people
+  let h = `<div class="tl-cov-lbl">Schedule</div><div class="tl-cov-track" id="tl-cov-track" style="height:${top + lanes * LANE + 3}px" title="Click empty space to add a shift for this day">`;
+  if (!strip.length) h += `<span class="tl-cov-empty">+ add a shift</span>`;
   meetings.forEach(m => {
     const a = Math.max(m.startH, TL_START), b = Math.min(m.endH, end); if (a >= b) return;
     h += `<button type="button" class="tl-cov-mtg${m.out ? ' out' : ''}" data-id="${qa(m.id)}" style="left:${tlLeft(a)}%;width:${tlWidth(a, b)}%"
@@ -7550,7 +7703,7 @@ function renderCoverage() {
     const a = Math.max(c.startH, TL_START), b = Math.min(c.endH, end); if (a >= b) return;
     const cls = 'tl-cov-seg k-' + c.kind + (c.out ? ' out' : '') + (covHighlight && covPerson(c.name) === covHighlight ? ' hl' : '');
     const tag = c.out ? ' — out today' : c.kind === 'edit' ? ' — changed for today' : c.kind === 'extra' ? ' — added for today' : c.kind === 'ref' ? ' — for reference' : '';
-    h += `<button type="button" class="${cls}" data-id="${qa(c.id)}" style="--c:${covHex(c.name)};left:${tlLeft(a)}%;width:${tlWidth(a, b)}%;top:${top + lane.get(c.id) * 24 + 1}px"
+    h += `<button type="button" class="${cls}" data-id="${qa(c.id)}" style="--c:${covHex(c.name)};left:${tlLeft(a)}%;width:${tlWidth(a, b)}%;top:${top + lane.get(c.id) * LANE + 1}px"
       title="${qa(c.name)} ${rng(c)}${tag} — click to change">${c.kind === 'edit' || c.kind === 'extra' ? '<i class="cov-dot"></i>' : ''}<b>${escapeHtml(c.name)}</b><span>${rng(c)}</span></button>`;
   });
   h += `</div>`;
@@ -7578,48 +7731,183 @@ function updateFloorNow() {
   const inMtg = who => isToday && blocks.some(m => m.kind === 'meeting' && !m.out && m.startH <= h && h < m.endH && (m.who === 'ALL' || m.who === who));
   const byPerson = new Map();
   people.forEach(c => { const k = covPerson(c.name); if (!byPerson.has(k)) byPerson.set(k, []); byPerson.get(k).push(c); });
-  let html = `<span class="fl-lbl">Floor</span>`;
+  let html = `<span class="fl-lbl">Team</span>`;
   byPerson.forEach((list, k) => {
     const cur = isToday ? list.find(c => c.startH <= h && h < c.endH) : null;
     const show = cur || list[0];
     const mtg = cur && inMtg(k);
     const hrs = list.map(c => fmtH(c.startH) + '–' + (c.endH >= 24 ? 'close' : fmtH(c.endH))).join(', ');
-    html += `<button type="button" class="fl-chip${cur ? ' now' : ''}${isToday && !cur ? ' off' : ''}${covHighlight === k ? ' active' : ''}" data-k="${qa(k)}" style="--c:${covHex(k)}"
-      title="${qa(show.name)} · ${hrs}${mtg ? ' · in a meeting now' : ''} — tap to outline their events" aria-pressed="${covHighlight === k}">${escapeHtml(show.name)}${mtg ? ' <i>(mtg)</i>' : ''}</button>`;
+    html += `<button type="button" class="fl-chip${k === 'OPS' ? ' fl-ref' : ''}${cur ? ' now' : ''}${isToday && !cur ? ' off' : ''}${covHighlight === k ? ' active' : ''}" data-k="${qa(k)}" style="--c:${covHex(k)}"
+      title="${qa(show.name)} · ${hrs}${mtg ? ' · in a meeting now' : ''} — tap to outline what they've claimed" aria-pressed="${covHighlight === k}">${(() => { const [a, ...b] = String(show.name).split(' · '); return escapeHtml(a) + (b.length ? `<span class="fl-sub">&nbsp;· ${escapeHtml(b.join(' · '))}</span>` : ''); })()}${mtg ? ' <i>(mtg)</i>' : ''}</button>`;
   });
-  html += `<span class="fl-note" title="The routine is a starting point. Always confirm who is actually on each event.">⚠ Rough guide only — make sure every event is actually covered.</span>`;
+  { const n = covEventsFor('UNCLAIMED').size, tot = allEvents.filter(needsClaim).length;
+    if (tot) html += claimOpen(currentDateKey) && n
+      ? `<button type="button" class="claim-status open" onclick="startClaimMode(null, true)" title="Outline the unclaimed events and start claiming">${n} unclaimed<span class="cs-verb">&nbsp;· Claim</span>&nbsp;▸</button>`
+      : `<button type="button" class="claim-status" onclick="startClaimMode()" title="Change who has what">${claimOpen(currentDateKey) ? '✓ ' : ''}${tot - n}/${tot} claimed&nbsp;▸</button>`; }
   el.innerHTML = html;
   el.querySelectorAll('.fl-chip').forEach(b => b.onclick = () => setCovHighlight(covHighlight === b.dataset.k ? null : b.dataset.k));
   el.classList.remove('hidden');
 }
 setInterval(updateFloorNow, 60000);
 
-// Which events belong to a person on the viewed day:
-//  • a block naming UTH/DTH → events in that zone that overlap the block's hours
-//  • a block naming a building code (e.g. "CS · FSH setup") → that building's events in those hours
-//  • CS (on call) also gets every event in no-coverage buildings
-// Who an event belongs to, by zone (or a building code typed into a block's
-// name). If the tech start comes before that person's block starts — DC or
-// KM isn't in yet — it goes to CS instead.
+// Events a person has claimed on the viewed day ('UNCLAIMED' = tech events nobody has).
 function covEventsFor(k) {
-  const all = covForDay(currentDateKey), keys = new Set();
-  const mine = all.filter(c => covPerson(c.name) === k);
-  const csOn = all.some(c => covPerson(c.name) === 'CS');
-  const matches = (c, zone, code) => {
-    const words = String(c.name).toUpperCase().split(/[^A-Z0-9]+/);
-    return covZones(c.name).includes(zone) || (code && code !== 'OUT' && words.includes(code));
-  };
+  const keys = new Set();
   allEvents.forEach(ev => {
-    const s = ev.hasTech ? Math.min(techStartH(ev), ev.startH) : ev.startH, e = ev.endH;
-    const zone = roomZone(ev.room), code = roomBuilding(ev.room);
-    const zoneBlocks = all.filter(c => !(s >= c.endH || e <= c.startH) && matches(c, zone, code));
-    // Someone (other than CS) owns it only if they're in by tech start.
-    const inByStart = c => covPerson(c.name) === 'CS' || c.startH <= s;
-    const owners = new Set(zoneBlocks.filter(inByStart).map(c => covPerson(c.name)));
-    const early = zoneBlocks.length && !owners.size;
-    if (owners.has(k) || (k === 'CS' && csOn && (early || (!zone && mine.length)))) keys.add(makeEventKey(ev));
+    if (!needsClaim(ev)) return;
+    const key = makeEventKey(ev), c = getClaim(currentDateKey, key);
+    if (k === 'UNCLAIMED' ? !c : (c && c.who === k)) keys.add(key);
   });
   return keys;
+}
+
+/* ── claims ──
+   Each tech event is covered by whoever claims it. Anyone can claim, hand an
+   event to someone else (Monday planning), or release it. */
+let claimsCache = {};
+const CLAIM_TEAM = COV_ROUTINE.people.filter(p => !p.ref).map(p => p.who);
+const needsClaim = ev => !!(ev && ev.hasTech);
+// Past days don't nag about unclaimed events; claims there are just a record.
+const claimOpen = dk => !!dk && dk >= todayKey();
+function getClaim(dk, key) { const c = (claimsCache[dk] || {})[key]; return c && c.who ? c : null; }
+// Beyond the core team, anyone can be typed in (AV4, AV3, a student's name…).
+// The last few typed names come back as buttons on this device.
+const cleanWho = w => String(w || '').replace(/[<>"'`]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
+function recentWhos() { try { return JSON.parse(localStorage.getItem('claimRecent') || '[]').filter(x => typeof x === 'string'); } catch (e) { return []; } }
+function rememberWho(w) {
+  if (!w || CLAIM_TEAM.includes(w)) return;
+  const r = [w, ...recentWhos().filter(x => x !== w)].slice(0, 4);
+  try { localStorage.setItem('claimRecent', JSON.stringify(r)); } catch (e) {}
+}
+function claimTeam(extra) {
+  const t = [...CLAIM_TEAM];
+  if (myInitials && !t.includes(myInitials)) t.push(myInitials);
+  recentWhos().forEach(w => { if (!t.includes(w)) t.push(w); });
+  if (extra && !t.includes(extra)) t.push(extra);
+  return t;
+}
+function otherInputHtml(id) {
+  return `<input type="text" class="claim-other" id="${id}" maxlength="16" placeholder="Other: AV4, AV3, name…" aria-label="Claim for someone else" autocomplete="off">`;
+}
+function setClaim(dk, key, who, quiet) {
+  const prev = getClaim(dk, key);
+  if ((prev && prev.who) === (who || undefined) || (!prev && !who)) return;
+  who = who ? cleanWho(who) : null;
+  const val = who ? { who, by: myInitials || who, at: Date.now() } : null;
+  if (!claimsCache[dk]) claimsCache[dk] = {};
+  if (val) claimsCache[dk][key] = val; else delete claimsCache[dk][key];
+  if (db) db.ref(`claims/${dk}/${key}`).set(val).catch(() => undoToast("Couldn't save that claim — check the connection and try again."));
+  claimsChanged();
+  if (quiet) return;
+  const ev = allEvents.find(e => makeEventKey(e) === key), nm = ev ? ev.name : 'event';
+  undoToast((who ? `${who} claimed ` : 'Released ') + nm, () => setClaim(dk, key, prev ? prev.who : null, true));
+}
+function claimAsMe(key) {
+  const dk = currentDateKey;
+  if (myInitials) setClaim(dk, key, myInitials);
+  else promptInitials(ini => { if (ini) setClaim(dk, key, ini); });
+}
+function claimChipHtml(c) {
+  return c ? `<span class="claim-chip" style="--c:${covHex(c.who)}" title="Claimed by ${qa(c.who)}${c.by && c.by !== c.who ? ' (set by ' + qa(c.by) + ')' : ''}">${escapeHtml(c.who)}</span>`
+           : `<span class="claim-chip none" title="Nobody has claimed this yet">Unclaimed</span>`;
+}
+function claimsChanged() {
+  paintClaims();
+  updateFloorNow();
+  applyCovHighlight();
+  if (detailCurrentKey) paintPanelClaim();
+  const wk = document.getElementById('week-wrap');
+  if (wk && document.body.classList.contains('view-week') && typeof paintWeek === 'function') paintWeek();
+}
+// Paint claim state onto the timeline and the run sheet for the viewed day.
+function paintClaims() {
+  if (!currentDateKey) return;
+  document.querySelectorAll('.tl-evt[data-evkey]').forEach(el => {
+    const old = el.querySelector('.tl-claim'); if (old) old.remove();
+    const ev = allEvents.find(e => makeEventKey(e) === el.dataset.evkey);
+    el.classList.remove('tl-unclaimed');
+    if (!needsClaim(ev)) return;
+    const c = getClaim(currentDateKey, el.dataset.evkey);
+    const b = document.createElement('span');
+    b.className = 'tl-claim' + (c ? '' : ' none');
+    if (c) { b.textContent = c.who; b.style.setProperty('--c', covHex(c.who)); b.title = 'Claimed by ' + c.who; }
+    else if (!claimOpen(currentDateKey)) return;
+    else { b.textContent = '?'; b.title = 'Unclaimed'; el.classList.add('tl-unclaimed'); }
+    el.insertBefore(b, el.firstChild);
+  });
+  document.querySelectorAll('#card-grid .rs-row[data-evkey]').forEach(row => {
+    const slot = row.querySelector('.rs-claim'); if (!slot) return;
+    const key = row.dataset.evkey, c = getClaim(currentDateKey, key);
+    row.classList.toggle('unclaimed', !c);
+    slot.innerHTML = c ? `<button type="button" class="claim-btn on" style="--c:${covHex(c.who)}" title="Claimed by ${qa(c.who)} — open to change">${escapeHtml(c.who)}</button>`
+                       : `<button type="button" class="claim-btn">Claim</button>`;
+    slot.firstChild.onclick = e => {
+      e.stopPropagation();
+      if (claimMode) claimModeTap(currentDateKey, key);
+      else if (c) { const ev = allEvents.find(x => makeEventKey(x) === key); if (ev) openDetailModal(ev, key); }
+      else claimAsMe(key);
+    };
+  });
+  if (claimMode) paintClaimBar();
+}
+/* Claim mode: pick a person, then tap events (timeline, run sheet or week)
+   to claim them for that person. Tap again to release. Stays on while you
+   move between days, so a whole week can be handed out in one pass. */
+let claimMode = null;
+function startClaimMode(who, showOpen) {
+  if (detailCurrentKey) closeDetailModal();
+  if (showOpen) setCovHighlight('UNCLAIMED');
+  claimMode = who || claimMode || myInitials || CLAIM_TEAM[0];
+  document.body.classList.add('claiming');
+  document.getElementById('claim-bar').classList.remove('hidden');
+  paintClaimBar();
+}
+function stopClaimMode() {
+  claimMode = null;
+  if (covHighlight === 'UNCLAIMED') setCovHighlight(null);
+  document.body.classList.remove('claiming');
+  document.getElementById('claim-bar').classList.add('hidden');
+}
+function claimModeTap(dk, key) {
+  const c = getClaim(dk, key);
+  setClaim(dk, key, c && c.who === claimMode ? null : claimMode, true);
+  const el = document.querySelector(`.tl-evt[data-evkey="${CSS.escape(key)}"], .wk-evt[data-k="${dk}"][data-evkey="${CSS.escape(key)}"]`);
+  if (el) { el.classList.remove('claim-flash'); void el.offsetWidth; el.classList.add('claim-flash'); }
+}
+function paintClaimBar() {
+  if (!claimMode) return;
+  const ppl = document.getElementById('cb-people');
+  ppl.innerHTML = claimTeam(claimMode).map(w => `<button type="button" class="claim-opt${w === claimMode ? ' on' : ''}" style="--c:${covHex(w)}" aria-pressed="${w === claimMode}" data-w="${qa(w)}">${escapeHtml(w)}</button>`).join('') + otherInputHtml('cb-other');
+  ppl.querySelectorAll('.claim-opt').forEach(b => b.onclick = () => { claimMode = b.dataset.w; paintClaimBar(); });
+  const inp = ppl.querySelector('#cb-other');
+  const take = () => { const w = cleanWho(inp.value); if (!w) return; rememberWho(w); claimMode = w; paintClaimBar(); };
+  inp.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); take(); } if (e.key === 'Escape') inp.blur(); };
+  inp.onchange = take;
+  const inWeek = document.body.classList.contains('view-week');
+  let mine = 0, open = 0;
+  const count = (dk, evs) => evs.filter(needsClaim).forEach(ev => { const c = getClaim(dk, makeEventKey(ev)); if (!c) open++; else if (c.who === claimMode) mine++; });
+  if (!inWeek && currentDateKey) count(currentDateKey, allEvents);
+  document.getElementById('cb-hint').textContent = inWeek ? 'Tap events in the week to claim, again to release'
+    : `${claimMode} has ${mine} · ${open} unclaimed · tap to claim, again to release`;
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && claimMode && !document.querySelector('.eqm-bg:not(.hidden)')) stopClaimMode(); });
+
+function paintPanelClaim() {
+  const el = document.getElementById('dm-claim'); if (!el) return;
+  const ev = detailCurrentEv, key = detailCurrentKey;
+  if (!needsClaim(ev)) { el.innerHTML = ''; el.hidden = true; return; }
+  el.hidden = false;
+  const c = getClaim(currentDateKey, key);
+  el.innerHTML = `<span class="dm-claim-lbl">${c ? 'Claimed by' : 'Unclaimed — who has it?'}</span>` +
+    claimTeam(c && c.who).map(w => `<button type="button" class="claim-opt${c && c.who === w ? ' on' : ''}" style="--c:${covHex(w)}" aria-pressed="${!!(c && c.who === w)}" data-w="${qa(w)}">${escapeHtml(w)}</button>`).join('') +
+    otherInputHtml('dm-claim-other') +
+    (c ? `<button type="button" class="claim-rel">Release</button>` : '');
+  el.querySelectorAll('.claim-opt').forEach(b => b.onclick = () => setClaim(currentDateKey, key, b.dataset.w === (c && c.who) ? null : b.dataset.w));
+  const inp = el.querySelector('#dm-claim-other');
+  const take = () => { const w = cleanWho(inp.value); if (!w) return; rememberWho(w); setClaim(currentDateKey, key, w); };
+  inp.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); take(); } };
+  inp.onchange = take;
+  const r = el.querySelector('.claim-rel'); if (r) r.onclick = () => setClaim(currentDateKey, key, null);
 }
 function setCovHighlight(k) { covHighlight = k; renderCoverage(); updateFloorNow(); applyCovHighlight(); }
 function applyCovHighlight() {
@@ -7655,7 +7943,7 @@ function openCovModal(id, hour) {
   const g = x => document.getElementById(x);
   const isRoutine = b && (b.kind === 'routine' || b.kind === 'ref');
   const isMtg = b && b.kind === 'meeting';
-  g('cov-title').textContent = !b ? 'Add coverage for this day' : isMtg ? 'Meeting' : isRoutine ? 'Routine coverage' : 'Changed for this day';
+  g('cov-title').textContent = !b ? 'Add a shift for this day' : isMtg ? 'Meeting' : isRoutine ? 'Regular shift' : 'Changed for this day';
   g('cov-date').textContent = fmtDayShort(currentDateKey) + (isRoutine || isMtg ? ' · changes apply to this day only' : '');
   g('cov-name').value = b ? b.name : '';
   const st = b ? b.startH : (hour != null ? hour : 9);
@@ -7668,8 +7956,6 @@ function openCovModal(id, hour) {
   g('cov-del').classList.toggle('hidden', !(b && b.kind === 'extra'));
   g('cov-save').classList.toggle('hidden', !!(isMtg || (b && b.out)));
   g('cov-save').textContent = !b ? 'Add' : 'Save for today';
-  const rot = b && b.person && b.person.zoneA;
-  g('cov-swap').classList.toggle('hidden', !rot);
   g('cov-err').classList.add('hidden');
   g('cov-bg').classList.remove('hidden');
   setTimeout(() => { const n = g('cov-name'); if (!n.disabled) { n.focus(); n.select(); } }, 30);
@@ -7733,14 +8019,6 @@ function deleteCov() {
   covWrite(`coverage/${dk}/${b.id}`, null);
   closeCovModal();
   if (prev) undoToast(`Removed ${prev.name}`, () => covWrite(`coverage/${dk}/${b.id}`, prev));
-}
-function covSwapWeek() {
-  const mk = currentDateKey, was = !!covSwap[mk];
-  if (db) db.ref('coverageSwap/' + mk).set(was ? null : true); else { if (was) delete covSwap[mk]; else covSwap[mk] = true; covChanged(); }
-  closeCovModal();
-  undoToast('UTH/DTH rotation swapped from ' + fmtDayShort(mk) + ' on', () => {
-    if (db) db.ref('coverageSwap/' + mk).set(was ? true : null); else { if (was) covSwap[mk] = true; else delete covSwap[mk]; covChanged(); }
-  });
 }
 
 /* ═══════════════════════════════
@@ -7821,6 +8099,51 @@ document.addEventListener('keydown', e => {
   const ev = allEvents.find(x => makeEventKey(x) === t.dataset.evkey);
   if (ev) openDetailModal(ev, t.dataset.evkey);
 });
+
+// Header layout: the add buttons live in the day row; the Key sits in the
+// timeline's top-left corner and opens a small popover.
+let KEY_BTN = null;
+function placeKeyBtn() {
+  const c = document.querySelector('#tl-hours .tl-hlabel:first-child'), k = KEY_BTN || document.querySelector('.key-btn');
+  if (c && k && k.parentNode !== c) c.appendChild(k);
+}
+function toggleKeyPop(force) {
+  const pop = document.getElementById('key-pop'), k = KEY_BTN;
+  if (!pop || !k) return;
+  const open = force != null ? force : pop.classList.contains('hidden');
+  if (open && !k.isConnected) return;
+  pop.classList.toggle('hidden', !open);
+  k.setAttribute('aria-expanded', open);
+  if (open) { const r = k.getBoundingClientRect(); pop.style.left = Math.max(8, Math.min(r.left, innerWidth - pop.offsetWidth - 8)) + 'px'; pop.style.top = (r.bottom + 6) + 'px'; }
+}
+(function layoutHeaderBits() {
+  const legend = document.getElementById('legend'), dsw = document.getElementById('day-switch-wrap');
+  if (!legend || !dsw) return;
+  const qa = legend.querySelector('.qa-group');
+  if (qa) dsw.appendChild(qa);
+  const k = KEY_BTN = legend.querySelector('.key-btn');
+  const pop = document.createElement('div');
+  pop.className = 'key-pop hidden'; pop.id = 'key-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Color key');
+  legend.querySelectorAll('.li').forEach(li => pop.appendChild(li));
+  document.body.appendChild(pop);
+  if (k) { k.removeAttribute('onclick'); k.textContent = 'Key'; k.setAttribute('aria-expanded', 'false'); k.addEventListener('click', e => { e.stopPropagation(); toggleKeyPop(); }); }
+  legend.classList.add('emptied');
+  // Phones: search and the add buttons sit in a bar pinned under the calendar.
+  const mq = window.matchMedia('(max-width: 720px)');
+  const sw = document.getElementById('search-wrap'), foot = document.getElementById('tl-foot');
+  const place = () => {
+    if (!foot || !sw || !qa) return;
+    const inp = document.getElementById('search-input');
+    if (mq.matches) { foot.appendChild(sw); foot.appendChild(qa); if (inp) inp.placeholder = 'Search'; }
+    else { dsw.appendChild(sw); dsw.appendChild(qa); if (inp) inp.placeholder = 'Search events, rooms, gear'; }
+  };
+  place();
+  if (mq.addEventListener) mq.addEventListener('change', place); else if (mq.addListener) mq.addListener(place);
+  document.addEventListener('click', e => { if (!e.target.closest('#key-pop')) toggleKeyPop(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleKeyPop(false); });
+  window.addEventListener('scroll', () => toggleKeyPop(false), { passive: true });
+  placeKeyBtn();
+})();
 
 // Init Firebase on load
 initFirebase();
