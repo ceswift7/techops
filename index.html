@@ -2229,7 +2229,7 @@ body.claiming{padding-bottom:90px;}
   <button type="button" class="dsw-icon dsw-up" onclick="pickWorksheet()" aria-label="Upload worksheet" title="Upload a setup worksheet PDF">↑<span class="dsw-up-t"> Upload</span></button>
   <!-- SEARCH — beside the day picker; press / to jump here -->
   <div class="search-wrap" id="search-wrap">
-    <input class="search-input" id="search-input" type="search" placeholder="Search events, rooms, gear" aria-label="Search (press /)" oninput="handleSearch()" onkeydown="if(event.key==='Escape'){this.value='';handleSearch();this.blur();toggleSearch(false);}" onblur="if(!this.value)setTimeout(()=>toggleSearch(false),150)">
+    <input class="search-input" id="search-input" type="search" autocomplete="off" placeholder="Search events, rooms, gear" aria-label="Search (press /)" oninput="handleSearch()" onkeydown="if(event.key==='Escape'){this.value='';handleSearch();this.blur();toggleSearch(false);}" onblur="if(!this.value)setTimeout(()=>toggleSearch(false),150)">
     <kbd class="search-kbd" aria-hidden="true">/</kbd>
     <div class="search-count hidden" id="search-count"></div>
   </div>
@@ -2466,6 +2466,7 @@ async function loadKnownDatesIndex() {
 // jump-to-date) so they all stay in sync.
 function renderDay(dateKey, dateLabel, events) {
   events = mergeManual(dateKey, events);   // manual events live apart from the worksheet data
+  allEvents = events;   // set first: the day line counts claims from it before the run sheet renders
   try {
     detachListeners(); // must run BEFORE currentDateKey changes, or it detaches the new path instead of the old one
     currentDateKey = dateKey;
@@ -2630,18 +2631,17 @@ function renderDaySwitcher() {
   const label = dayLabelPretty(currentDateKey);
   const rel = relativeDayLabel(currentDateKey, label);
   const text = rel === label ? label : rel + ', ' + label;
-  const i = keys.indexOf(currentDateKey);
-  const todayAvail = keys.includes(todayKey());
+  const todayAvail = true;
   const onToday = currentDateKey === todayKey();
   host.innerHTML =
-    `<button class="dp-btn" id="dp-prev" title="Previous scheduled day" ${i <= 0 ? 'disabled' : ''}>◀</button>` +
+    `<button class="dp-btn" id="dp-prev" title="Previous day" aria-label="Previous day">◀</button>` +
     `<button class="dp-btn dp-main" id="dp-main" title="Pick a day"><span class="dp-main-t">${dpLabelHtml(text)}</span> ▾</button>` +
-    `<button class="dp-btn" id="dp-next" title="Next scheduled day" ${i < 0 || i >= keys.length - 1 ? 'disabled' : ''}>▶</button>` +
+    `<button class="dp-btn" id="dp-next" title="Next day" aria-label="Next day">▶</button>` +
     // TODAY always takes its space (hidden when it isn't useful) so nothing shifts.
     (todayAvail ? `<button class="dp-btn dp-today${onToday ? ' off' : ''}" id="dp-today" title="Jump to today" ${onToday ? 'disabled tabindex="-1" aria-hidden="true"' : ''}>Today</button>` : '') +
     `<div class="dp-pop hidden" id="dp-pop"></div>`;
-  document.getElementById('dp-prev').onclick = () => { if (i > 0) selectDay(keys[i - 1]); };
-  document.getElementById('dp-next').onclick = () => { if (i >= 0 && i < keys.length - 1) selectDay(keys[i + 1]); };
+  document.getElementById('dp-prev').onclick = () => selectDay(shiftKey(currentDateKey, -1));
+  document.getElementById('dp-next').onclick = () => selectDay(shiftKey(currentDateKey, 1));
   const t = document.getElementById('dp-today'); if (t && !onToday) t.onclick = () => selectDay(todayKey());
   dpFitWidth();
   document.getElementById('dp-main').onclick = e => { e.stopPropagation(); dpToggle(); };
@@ -2673,8 +2673,8 @@ function dpFitWidth() {
   main.parentNode.appendChild(probe);
   const t = probe.querySelector('.dp-main-t');
   let w = 0;
-  parsedDays.forEach(d => ['Today', 'Tomorrow', ''].forEach(rel => {
-    t.innerHTML = dpLabelHtml((rel ? rel + ', ' : '') + dayLabelPretty(d.dateKey));
+  [...parsedDays.map(d => d.dateKey), currentDateKey, shiftKey(todayKey(), 3)].filter(Boolean).forEach(dk => ['Today', 'Tomorrow', ''].forEach(rel => {
+    t.innerHTML = dpLabelHtml((rel ? rel + ', ' : '') + dayLabelPretty(dk));
     w = Math.max(w, probe.getBoundingClientRect().width);
   }));
   probe.remove();
@@ -2699,7 +2699,7 @@ function renderDpCal() {
     const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + n), k = dateToKey(d);
     if (n >= 35 && d.getMonth() !== m) break; // skip a 6th row that is all next-month
     const cls = ['dp-day', has.has(k) ? 'has' : '', k === currentDateKey ? 'sel' : '', k === today ? 'today' : '', d.getMonth() !== m ? 'out' : ''].join(' ').replace(/\s+/g, ' ').trim();
-    cells += `<button class="${cls}" data-k="${k}" ${has.has(k) ? '' : 'disabled'} aria-label="${k}">${d.getDate()}</button>`;
+    cells += `<button class="${cls}" data-k="${k}" aria-label="${k}${has.has(k) ? ' (has a schedule)' : ''}">${d.getDate()}</button>`;
   }
   pop.innerHTML =
     `<div class="dp-head"><button class="dp-btn dp-mnav" data-m="-1" aria-label="Previous month">◀</button>` +
@@ -2707,7 +2707,7 @@ function renderDpCal() {
     `<button class="dp-btn dp-mnav" data-m="1" aria-label="Next month">▶</button></div>` +
     `<div class="dp-grid">${dows.map(c => `<span class="dp-dow">${c}</span>`).join('')}${cells}</div>` +
     `<div class="dp-foot"><i></i> has a schedule` +
-      (has.has(today) && currentDateKey !== today ? `<button type="button" class="dp-btn dp-foot-today" data-k="${today}">Today</button>` : '') + `</div>`;
+      (currentDateKey !== today ? `<button type="button" class="dp-btn dp-foot-today" data-k="${today}">Today</button>` : '') + `</div>`;
   pop.onclick = e => {
     e.stopPropagation();
     const mb = e.target.closest('[data-m]'), db2 = e.target.closest('.dp-day');
@@ -2734,10 +2734,14 @@ async function selectDay(dateKey) {
   const statusEl2 = document.getElementById('parse-status');
   if (statusEl2) statusEl2.textContent = `Looking for a shared schedule on ${dateKey}…`;
   const found = await loadScheduleForDate(dateKey);
-  if (!found && statusEl2) {
-    statusEl2.textContent = `No schedule found for ${dateKey} — upload a Setup Worksheet PDF that covers that date.`;
+  if (!found) {
+    // No worksheet covers this day: still open it, just empty (manual events
+    // and set/strikes for the day still show).
+    if (statusEl2) statusEl2.textContent = '';
+    renderDay(dateKey, dayLabelPretty(dateKey), []);
   }
 }
+const shiftKey = (k, n) => { const d = keyToDate(k); d.setDate(d.getDate() + n); return dateToKey(d); };
 
 /* ── normalizeEvent ──
    Firebase Realtime Database omits empty arrays/objects entirely when
@@ -5632,6 +5636,7 @@ function renderCards(events) {
 
   applyAllSignoffs();
   paintClaims();
+  updateFloorNow();   // the claim count in the day line must use this day's events
   if (typeof applyCovHighlight === 'function') applyCovHighlight();
   filterCards();
   applySearch();
@@ -5799,22 +5804,20 @@ setInterval(tickClock, 1000);
 /* ═══════════════════════════════
    URL STATE
 ═══════════════════════════════ */
-function saveURLState() {
-  const params = new URLSearchParams();
-  if (searchQuery) params.set('q', searchQuery);
-  const newURL = window.location.pathname + (params.toString() ? '?' + params.toString() : '');
-  history.replaceState(null, '', newURL);
-}
-function loadURLState() {
+// Search used to be saved in the address (?q=…), so a bookmarked, shared or
+// home-screen link reopened with an old search filled in. It no longer is;
+// an old ?q= in the address is simply cleared.
+function saveURLState() {}
+(function clearOldSearchParam() {
+  // Always open with an empty search (browsers also like to restore the old text on reload).
+  const si = document.getElementById('search-input');
+  if (si) si.value = '';
+  searchQuery = '';
   const params = new URLSearchParams(window.location.search);
-  const q = params.get('q');
-  if (q) {
-    searchQuery = q;
-    const si = document.getElementById('search-input');
-    if (si) si.value = q;
-  }
-}
-loadURLState();
+  if (!params.has('q')) return;
+  params.delete('q');
+  try { history.replaceState(null, '', window.location.pathname + (params.toString() ? '?' + params : '') + window.location.hash); } catch (e) {}
+})();
 
 /* ═══════════════════════════════
    NOW LINE
@@ -7811,6 +7814,8 @@ function claimChipHtml(c) {
   return c ? `<span class="claim-chip" style="--c:${covHex(c.who)}" title="Claimed by ${qa(c.who)}${c.by && c.by !== c.who ? ' (set by ' + qa(c.by) + ')' : ''}">${escapeHtml(c.who)}</span>`
            : `<span class="claim-chip none" title="Nobody has claimed this yet">Unclaimed</span>`;
 }
+// Coming back to the tab after a while: repaint claim state from the latest data.
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && currentDateKey) { try { claimsChanged(); } catch (e) {} } });
 function claimsChanged() {
   paintClaims();
   updateFloorNow();
