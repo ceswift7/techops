@@ -4785,8 +4785,15 @@ function evOutline(ev) {
 }
 // Tech start follows the worksheet's reservation start; events without one
 // (manual events, schedules uploaded before this) keep the old 30-minute rule.
+// A reservation that starts at midnight is a room hold (e.g. Cap & Gown booked
+// 12 AM–11:59 PM for an 8 AM–5 PM event), not a setup time, so it falls back to
+// the 30-minute rule and doesn't stretch the timeline back to midnight. Long
+// daytime load-ins (FSH concerts, CEC games from 7 AM) stay as they are.
+function isRoomHold(ev) {
+  return !!ev && typeof ev.resStartH === 'number' && ev.resStartH < 0.25 && ev.startH >= 1;
+}
 function techStartH(ev) {
-  if (ev && typeof ev.resStartH === 'number' && ev.resStartH <= ev.startH) return ev.resStartH;
+  if (ev && typeof ev.resStartH === 'number' && ev.resStartH <= ev.startH && !isRoomHold(ev)) return ev.resStartH;
   return ev.startH - 0.5;
 }
 // Labor windows from the worksheet ("2:00 PM – 7:30 PM"), earliest first.
