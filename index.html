@@ -8234,7 +8234,7 @@ function toggleKeyPop(force) {
   placeKeyBtn();
 })();
 
-// XMAS (temporary): seasonal theme, on by default this season, remembered per device.
+// XMAS (temporary): seasonal theme, off by default, remembered per device.
 function applyXmas(on) {
   document.documentElement.setAttribute('data-xmas', on ? 'on' : 'off');
   const b = document.getElementById('xmas-btn'); if (b) { b.setAttribute('aria-pressed', on); b.title = on ? 'Christmas theme on — tap to turn off' : 'Christmas theme off — tap to turn on'; }
@@ -8244,7 +8244,7 @@ function toggleXmas() {
   try { localStorage.setItem('xmasTheme', on ? 'on' : 'off'); } catch (e) {}
   applyXmas(on);
 }
-(function () { let v = null; try { v = localStorage.getItem('xmasTheme'); } catch (e) {} applyXmas(v !== 'off'); })();
+(function () { let v = null; try { v = localStorage.getItem('xmasTheme'); } catch (e) {} applyXmas(v === 'on'); })();
 (function xmasDecor() {
   const hdr = document.querySelector('.hdr');
   if (hdr && !hdr.querySelector('.xmas-lights')) {
