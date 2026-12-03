@@ -1924,6 +1924,54 @@ body.claiming{padding-bottom:90px;}
   body.panel-open .tl-foot,body.claiming .tl-foot{visibility:hidden;}
 }
 
+/* ═════════ CHANGES since last upload ═════════ */
+.chg-bar{margin:10px 28px 0;padding:8px 12px;border:1px solid var(--purple-border);border-left:3px solid var(--purple-text);border-radius:8px;background:var(--purple-bg);font-family:var(--font-sans);font-size:13px;color:var(--text2);}
+.chg-bar.hidden{display:none;}
+body.view-equip #chg-bar, body.view-week #chg-bar{display:none!important;}
+.chg-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.chg-lbl{font-weight:700;color:var(--text);margin-right:2px;}
+.chg-head b{font-weight:700;}
+.cn-new{color:var(--purple-text);} .cn-mod{color:var(--amber-text);} .cn-rem{color:var(--muted2);text-decoration:line-through;text-decoration-thickness:1px;}
+.chg-sep{color:var(--muted2);}
+.chg-none{color:var(--muted2);}
+.chg-when{color:var(--muted2);font-size:12px;}
+.chg-tog,.chg-x{all:unset;cursor:pointer;font-size:12.5px;font-weight:700;color:var(--purple-text);padding:3px 8px;border-radius:5px;}
+.chg-tog{margin-left:auto;border:1px solid var(--purple-border);}
+.chg-x{color:var(--muted2);font-size:13px;}
+.chg-head:not(:has(.chg-tog)) .chg-x{margin-left:auto;}
+.chg-tog:hover,.chg-x:hover{background:color-mix(in srgb,var(--purple-text) 14%,transparent);}
+.chg-tog:focus-visible,.chg-x:focus-visible{outline:2px solid var(--purple-text);outline-offset:1px;}
+.chg-list{list-style:none;margin:8px 0 2px;padding:0;display:grid;gap:4px;}
+.chg-list li{display:grid;grid-template-columns:76px 64px minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;padding:5px 8px;border-radius:6px;background:var(--surface);}
+.chg-list li[data-k]{cursor:pointer;} .chg-list li[data-k]:hover{background:var(--surface2);}
+.chg-tag{font-size:11px;font-weight:800;letter-spacing:.02em;}
+.cl-new .chg-tag{color:var(--purple-text);} .cl-mod .chg-tag{color:var(--amber-text);} .cl-rem .chg-tag{color:var(--muted2);}
+.cl-rem .chg-n{text-decoration:line-through;color:var(--muted2);}
+.chg-t{font-family:var(--font-mono);font-size:12px;color:var(--text2);}
+.chg-n{font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.chg-r{font-size:12px;color:var(--muted2);white-space:nowrap;}
+.chg-d{grid-column:3 / -1;font-size:12px;color:var(--text2);line-height:1.45;}
+@media (max-width:720px){
+  .chg-bar{margin:8px 14px 0;font-size:12.5px;}
+  .chg-list li{grid-template-columns:58px 1fr;}
+  .chg-list .chg-t{grid-column:1;grid-row:2;} .chg-list .chg-n{grid-column:2;} .chg-list .chg-r{grid-column:2;}
+  .chg-d{grid-column:1 / -1;}
+}
+/* tags on events */
+.tl-chg{flex:0 0 auto;font-family:var(--font-sans);font-size:9.5px;font-weight:800;letter-spacing:.03em;line-height:1;padding:3px 4px;border-radius:3px;color:#fff;background:var(--purple);}
+[data-theme="dark"] .tl-chg{color:#0F1B2D;}
+.tl-evt.chg-mod .tl-chg{background:var(--amber-text);}
+.tl-evt.chg-new,.tl-evt.chg-mod{box-shadow:0 0 0 1.5px var(--purple-text) inset;}
+.tl-evt.chg-mod{box-shadow:0 0 0 1.5px var(--amber-text) inset;}
+.rs-chg{display:inline-block;vertical-align:2px;margin-left:8px;font-family:var(--font-sans);font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;color:var(--purple-text);border:1px solid var(--purple-border);background:var(--purple-bg);cursor:help;}
+.rs-row.chg-mod .rs-chg{color:var(--amber-text);border-color:var(--amber-border);background:var(--amber-bg);}
+#card-grid .card.rs-row.chg-new{border-left:3px solid var(--purple-text);}
+#card-grid .card.rs-row.chg-mod{border-left:3px solid var(--amber-text);}
+.dm-chg{margin:0 0 12px;padding:9px 12px;border-radius:8px;font-size:13px;color:var(--text2);background:var(--purple-bg);border:1px solid var(--purple-border);}
+.dm-chg.mod{background:var(--amber-bg);border-color:var(--amber-border);}
+.dm-chg b{color:var(--text);}
+.dm-chg ul{margin:5px 0 0;padding-left:18px;} .dm-chg li{margin:2px 0;}
+
 /* ═════════ XMAS — temporary seasonal theme (remove this block, the button and toggleXmas to retire) ═════════ */
 .xmas-btn{flex:0 0 auto;width:30px;height:30px;margin-left:10px;border-radius:8px;border:1px solid var(--border);background:transparent;cursor:pointer;
   font-size:16px;line-height:1;display:grid;place-items:center;filter:grayscale(1);opacity:.55;transition:filter .2s,opacity .2s;}
@@ -2329,6 +2377,9 @@ html[data-xmas="on"] .fl-chip.now::before{box-shadow:0 0 0 3px color-mix(in srgb
   </div>
   <div class="parse-status" id="parse-status"></div>
 </div>
+
+<!-- CHANGES SINCE LAST UPLOAD -->
+<div class="chg-bar hidden" id="chg-bar" role="status"></div>
 
 <!-- UPCOMING TECH STARTS -->
 <div class="upcoming-ts-wrap hidden" id="upcoming-ts-wrap">
@@ -4692,6 +4743,167 @@ function parseMomentusText(rawText, lineSegs) {
 }
 
 /* ═══════════════════════════════
+   CHANGES SINCE LAST UPLOAD — when a day is uploaded again, compare it with
+   the version it replaced (events matched by reservation ID) and keep what
+   was added, changed and removed under changes/<day>. Shown as NEW / CHANGED
+   tags on events, a summary bar for the day, and details in the event panel.
+   The record is replaced by the next upload of that day.
+═══════════════════════════════ */
+let changesCache = {};
+const CHG_GEAR = ['av', 'audio', 'video', 'lighting', 'film', 'gentech', 'techRental'];
+const CHG_LABOR = ['avLabor', 'audioLabor', 'videoLabor', 'lightingLabor', 'filmLabor', 'gentechLabor'];
+function chgItems(ev, fields) {
+  const out = [];
+  fields.forEach(f => (Array.isArray(ev[f]) ? ev[f] : []).forEach(i => {
+    if (!i) return;
+    const nm = String(i.name || '').replace(/\s+/g, ' ').trim(); if (!nm) return;
+    out.push((i.label ? i.label + ' ' : '') + nm);
+  }));
+  return out;
+}
+function chgListDiff(a, b) {     // multiset difference, both directions
+  const count = arr => arr.reduce((m, x) => (m[x] = (m[x] || 0) + 1, m), {});
+  const ca = count(a), cb = count(b), add = [], rem = [];
+  Object.keys(cb).forEach(k => { for (let n = ca[k] || 0; n < cb[k]; n++) add.push(k); });
+  Object.keys(ca).forEach(k => { for (let n = cb[k] || 0; n < ca[k]; n++) rem.push(k); });
+  return { add, rem };
+}
+const chgEnd = h => h >= 24 ? 'midnight' : fmtH(h);
+function diffEvents(prevEvents, nextEvents) {
+  const keyed = list => { const m = {}; (list || []).forEach(e => { if (e && !e.manual) m[makeEventKey(e)] = e; }); return m; };
+  const A = keyed(prevEvents), B = keyed(nextEvents);
+  const added = {}, changed = {}, removed = [];
+  Object.keys(B).forEach(k => {
+    const b = B[k], a = A[k];
+    if (!a) { added[k] = 1; return; }
+    const ch = [];
+    if (a.name !== b.name) ch.push(`Renamed from “${a.name}”`);
+    if (a.room !== b.room) ch.push(`Room: ${a.room} → ${b.room}`);
+    if (a.startH !== b.startH || a.endH !== b.endH) ch.push(`Time: ${fmtH(a.startH)}–${chgEnd(a.endH)} → ${fmtH(b.startH)}–${chgEnd(b.endH)}`);
+    else if (a.hasTech && b.hasTech && techStartH(a) !== techStartH(b)) ch.push(`Tech start: ${fmtH(techStartH(a))} → ${fmtH(techStartH(b))}`);
+    const g = chgListDiff(chgItems(a, CHG_GEAR), chgItems(b, CHG_GEAR));
+    g.add.forEach(x => ch.push('+ ' + x)); g.rem.forEach(x => ch.push('− ' + x));
+    const l = chgListDiff(chgItems(a, CHG_LABOR), chgItems(b, CHG_LABOR));
+    if (l.add.length || l.rem.length) ch.push('Labor changed');
+    if (ch.length) changed[k] = ch.slice(0, 12);
+  });
+  Object.keys(A).forEach(k => { if (!B[k]) { const a = A[k]; removed.push({ name: a.name || '', room: a.room || '', startH: a.startH, endH: a.endH }); } });
+  removed.sort((x, y) => x.startH - y.startH);
+  return { added, changed, removed };
+}
+function chgFor(dk) { const c = changesCache[dk]; return c && typeof c === 'object' ? c : null; }
+function chgCounts(c) {
+  if (!c) return { a: 0, c: 0, r: 0 };
+  return { a: Object.keys(c.added || {}).length, c: Object.keys(c.changed || {}).length, r: (c.removed || []).length };
+}
+function chgState(dk, key) {
+  const c = chgFor(dk); if (!c) return null;
+  if (c.added && c.added[key]) return 'new';
+  if (c.changed && c.changed[key]) return 'mod';
+  return null;
+}
+function changesChanged() { paintChanges(); }
+function paintChanges() {
+  if (!currentDateKey) return;
+  const dk = currentDateKey;
+  document.querySelectorAll('.tl-evt[data-evkey]').forEach(el => {
+    const st = chgState(dk, el.dataset.evkey);
+    el.classList.toggle('chg-new', st === 'new'); el.classList.toggle('chg-mod', st === 'mod');
+    let t = el.querySelector('.tl-chg');
+    if (!st) { if (t) t.remove(); return; }
+    if (!t) { t = document.createElement('span'); t.className = 'tl-chg'; const nm = el.querySelector('.tl-evt-name'); el.insertBefore(t, nm || null); }
+    t.textContent = st === 'new' ? 'NEW' : 'CHANGED';
+  });
+  document.querySelectorAll('#card-grid .rs-row[data-evkey]').forEach(row => {
+    const st = chgState(dk, row.dataset.evkey);
+    row.classList.toggle('chg-new', st === 'new'); row.classList.toggle('chg-mod', st === 'mod');
+    const h = row.querySelector('.evt-name'); if (!h) return;
+    let t = h.querySelector('.rs-chg');
+    if (!st) { if (t) t.remove(); return; }
+    if (!t) { t = document.createElement('span'); t.className = 'rs-chg'; h.appendChild(t); }
+    t.textContent = st === 'new' ? 'New' : 'Changed';
+    const why = st === 'mod' ? (chgFor(dk).changed[row.dataset.evkey] || []).join('\n') : 'Added since the last upload';
+    t.title = why;
+  });
+  paintChgBar();
+  if (detailCurrentKey) paintPanelChanges();
+}
+let chgOpen = false;
+function chgSeenKey(dk) { return 'chgSeen_' + dk; }
+function paintChgBar() {
+  const bar = document.getElementById('chg-bar'); if (!bar) return;
+  const dk = currentDateKey, c = chgFor(dk), n = chgCounts(c);
+  let seen = null; try { seen = localStorage.getItem(chgSeenKey(dk)); } catch (e) {}
+  if (!c || !(n.a || n.c || n.r) || (seen && String(c.at) === seen)) { bar.classList.add('hidden'); return; }
+  bar.classList.remove('hidden');
+  const when = c.atStr ? `${c.atStr}${c.by ? ' by ' + c.by : ''}` : '';
+  const parts = [];
+  if (n.a) parts.push(`<b class="cn-new">${n.a} new</b>`);
+  if (n.c) parts.push(`<b class="cn-mod">${n.c} changed</b>`);
+  if (n.r) parts.push(`<b class="cn-rem">${n.r} removed</b>`);
+  const any = parts.length > 0;
+  let h = `<div class="chg-head"><span class="chg-lbl">Since the last upload</span>` +
+    (any ? parts.join('<span class="chg-sep">·</span>') : '<span class="chg-none">no changes</span>') +
+    (when ? `<span class="chg-when">updated ${escapeHtml(when)}</span>` : '') +
+    (any ? `<button type="button" class="chg-tog" onclick="toggleChg()" aria-expanded="${chgOpen}">${chgOpen ? 'Hide' : 'Show'}</button>` : '') +
+    `<button type="button" class="chg-x" onclick="dismissChg()" title="Hide this until the next upload (this device)" aria-label="Dismiss">✕</button></div>`;
+  if (any && chgOpen) {
+    const byKey = {}; (allEvents || []).forEach(e => byKey[makeEventKey(e)] = e);
+    const line = (cls, tag, ev, extra, key) => `<li class="${cls}"${key ? ` data-k="${key}"` : ''}><span class="chg-tag">${tag}</span><span class="chg-t">${fmtH(ev.startH)}</span><span class="chg-n">${escapeHtml(ev.name || '')}</span><span class="chg-r">${escapeHtml(roomShort ? roomShort(ev.room || '') : (ev.room || ''))}</span>${extra ? `<div class="chg-d">${extra}</div>` : ''}</li>`;
+    let li = '';
+    Object.keys(c.added || {}).map(k => byKey[k] && [k, byKey[k]]).filter(Boolean).sort((x, y) => x[1].startH - y[1].startH)
+      .forEach(([k, ev]) => li += line('cl-new', 'New', ev, '', k));
+    Object.keys(c.changed || {}).map(k => byKey[k] && [k, byKey[k]]).filter(Boolean).sort((x, y) => x[1].startH - y[1].startH)
+      .forEach(([k, ev]) => li += line('cl-mod', 'Changed', ev, (c.changed[k] || []).map(escapeHtml).join('<br>'), k));
+    (c.removed || []).forEach(ev => li += line('cl-rem', 'Removed', ev, '', ''));
+    h += `<ul class="chg-list">${li}</ul>`;
+  }
+  bar.innerHTML = h;
+  bar.querySelectorAll('.chg-list li[data-k]').forEach(el => el.onclick = () => {
+    const ev = (allEvents || []).find(e => makeEventKey(e) === el.dataset.k); if (ev) openDetailModal(ev, el.dataset.k);
+  });
+}
+function toggleChg() { chgOpen = !chgOpen; paintChgBar(); }
+function dismissChg() { const c = chgFor(currentDateKey); if (c) { try { localStorage.setItem(chgSeenKey(currentDateKey), String(c.at)); } catch (e) {} } chgOpen = false; paintChgBar(); }
+function paintPanelChanges() {
+  const el = document.getElementById('dm-chg'); if (!el) return;
+  const st = chgState(currentDateKey, detailCurrentKey);
+  if (!st) { el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  const c = chgFor(currentDateKey);
+  el.className = 'dm-chg ' + st;
+  el.innerHTML = st === 'new'
+    ? `<b>New</b> — wasn't on the previous upload${c.prevAt ? ' (' + escapeHtml(c.prevAt) + ')' : ''}.`
+    : `<b>Changed since the last upload</b><ul>${(c.changed[detailCurrentKey] || []).map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>`;
+}
+// Compute and store the change record for each re-uploaded day. Returns the
+// previous change records so an undo can put them back.
+async function recordChanges(days, prevDays, by, atStr) {
+  const prevChg = {};
+  days.forEach((d, n) => {
+    const prev = prevDays[n];
+    prevChg[d.dateKey] = changesCache[d.dateKey] || null;
+    if (!prev || !prev.events) { delete changesCache[d.dateKey]; if (db) db.ref('changes/' + d.dateKey).remove().catch(() => {}); return; }
+    const pe = (Array.isArray(prev.events) ? prev.events : Object.values(prev.events)).map(normalizeEvent);
+    const ne = d.events.map(normalizeEvent);
+    const diff = diffEvents(pe, ne);
+    const rec = { at: Date.now(), atStr, by: by || '', prevBy: prev.uploadedBy || '', prevAt: prev.uploadedAt || '',
+                  added: diff.added, changed: diff.changed, removed: diff.removed };
+    changesCache[d.dateKey] = JSON.parse(JSON.stringify(rec));
+    if (db) db.ref('changes/' + d.dateKey).set(JSON.parse(JSON.stringify(rec))).catch(e => console.warn('changes not saved', e));
+  });
+  paintChanges();
+  return prevChg;
+}
+function restoreChanges(prevChg) {
+  Object.entries(prevChg || {}).forEach(([dk, rec]) => {
+    if (rec) changesCache[dk] = rec; else delete changesCache[dk];
+    if (db) (rec ? db.ref('changes/' + dk).set(rec) : db.ref('changes/' + dk).remove()).catch(() => {});
+  });
+  paintChanges();
+}
+
+/* ═══════════════════════════════
    BUILD HANDLER
 ═══════════════════════════════ */
 async function handleBuild(e) {
@@ -4799,10 +5011,11 @@ async function handleBuild(e) {
           // this, only today's date is ever rediscoverable after a reload.
           db.ref('scheduleDates/' + d.dateKey).set(d.dateLabel)
         ]);
-      })).then(() => {
+      })).then(async () => {
         console.log('Schedule shared with team:', result.days.map(d => d.dateKey));
         statusEl.textContent = summaryMsg;
         setUploadSummary(baseSummary + ' · shared with the team' + warnSuffix, unreadable.length > 0);
+        const prevChg = await recordChanges(result.days, prevDays, uploaderInitials, timeStr);
         const replaced = result.days.map((d, n) => ({ dk: d.dateKey, prev: prevDays[n] })).filter(x => x.prev && x.prev.events);
         if (replaced.length) {
           const who = [...new Set(replaced.map(x => x.prev.uploadedBy).filter(Boolean))].join(', ');
@@ -4814,6 +5027,7 @@ async function handleBuild(e) {
               dayMeta[x.dk] = { by: x.prev.uploadedBy || '', at: x.prev.uploadedAt || '' };
               if (x.dk === currentDateKey) renderDay(x.dk, x.prev.date || '', ev);
             });
+            restoreChanges(prevChg);
             setUploadSummary('Upload undone — the previous version is back.', false);
           });
         }
@@ -5022,7 +5236,7 @@ function openDetailModal(ev, evKey) {
   cl.textContent = ev.client || ''; cl.classList.toggle('hidden', !ev.client);
 
   const state = signoffCache[evKey] || {};
-  let body = `<div class="dm-claim" id="dm-claim" hidden></div>` + flagNoteHtml(getFlag(currentDateKey, evKey));
+  let body = `<div class="dm-chg" id="dm-chg" hidden></div><div class="dm-claim" id="dm-claim" hidden></div>` + flagNoteHtml(getFlag(currentDateKey, evKey));
 
   // Badges row
   // Tech start lives on the sign-off button and EC in the details row, so
@@ -5105,7 +5319,7 @@ function openDetailModal(ev, evKey) {
 
   document.getElementById('dm-body').innerHTML = body;
   document.getElementById('dm-actions').innerHTML = acts;
-  paintPanelClaim();
+  paintPanelClaim(); paintPanelChanges();
   document.getElementById('dm-scroll').scrollTop = 0;
   document.getElementById('detail-modal').classList.remove('scrolled');
   document.querySelectorAll('.tl-evt.sel, .rs-row.sel').forEach(x => x.classList.remove('sel'));
@@ -5719,7 +5933,7 @@ function renderCards(events) {
   });
 
   applyAllSignoffs();
-  paintClaims();
+  paintClaims(); paintChanges();
   updateFloorNow();   // the claim count in the day line must use this day's events
   if (typeof applyCovHighlight === 'function') applyCovHighlight();
   filterCards();
@@ -6722,7 +6936,7 @@ function addEquipMarkers(cells, room) {
 
 function refreshTimelineMarkers() {
   try { hideEqPop(); } catch (e) {}
-  try { if (currentDateKey && typeof allEvents !== 'undefined' && allEvents.length) { renderTimeline(allEvents); positionNowLine(); paintClaims(); } } catch (e) {}
+  try { if (currentDateKey && typeof allEvents !== 'undefined' && allEvents.length) { renderTimeline(allEvents); positionNowLine(); paintClaims(); paintChanges(); } } catch (e) {}
 }
 
 function equipForDay(dateKey) {
@@ -7738,6 +7952,7 @@ function attachCovListener() {
   covListenerAttached = true;
   db.ref('coverage').on('value', snap => { covCache = snap.val() || {}; covChanged(); });
   db.ref('claims').on('value', snap => { claimsCache = snap.val() || {}; claimsChanged(); });
+  db.ref('changes').on('value', snap => { changesCache = snap.val() || {}; changesChanged(); });
 }
 function covChanged() { renderCoverage(); updateFloorNow(); applyCovHighlight(); }
 
@@ -7901,7 +8116,7 @@ function claimChipHtml(c) {
 // Coming back to the tab after a while: repaint claim state from the latest data.
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && currentDateKey) { try { claimsChanged(); } catch (e) {} } });
 function claimsChanged() {
-  paintClaims();
+  paintClaims(); paintChanges();
   updateFloorNow();
   applyCovHighlight();
   if (detailCurrentKey) paintPanelClaim();
